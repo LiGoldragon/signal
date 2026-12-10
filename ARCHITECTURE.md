@@ -112,9 +112,6 @@ unchanged.
 the source of the traits. `build.rs` generates from each with `ethos-zero` and
 asserts the result equals the checked-in `src/generated/signal.rs` and
 `src/generated/library.rs`, so neither projection can drift from its source.
-`ethos/interface.ethos` records the same identities as a role-free strict
-`Interface.{1 0 0}`; it is kept as authored Ethos and has no Rust
-projection.
 
 ## Evolution
 

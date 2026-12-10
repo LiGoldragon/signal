@@ -31,7 +31,7 @@ This crate owns five things and nothing else:
   answering side applies as it publishes and the subscriber as it receives.
 
 It owns no operations, no Nexus, no storage, and no runtime policy.
-Contracts import these identities into their own Interfaces.
+Contracts import these identities.
 
 `ethos/signal.ethos` is the schema authority for the wire, and
 `ethos/library.ethos` for the traits; `build.rs` checks each checked-in Rust

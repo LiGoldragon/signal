@@ -1,5 +1,16 @@
 # Upgrades
 
+## 11.2.2 — the versioned interface file is retired
+
+`ethos/interface.ethos`, which restated the identities of
+`ethos/signal.ethos` under a versioned head, `Interface.{1 0 0}`, is
+removed. An ethos file is unversioned data; the version of these identities
+is the crate's, in `Cargo.toml`. Nothing read the file: no Rust was
+generated from it and no check took it. `ethos/signal.ethos`, the contract
+digest, every type and every archive are unchanged.
+
+Nothing breaks; a consumer repins when it next takes signal.
+
 ## 11.2.0 — Following moves here from nexus
 
 Added: the trait `signal::Following`, a subscription state's fold of one
