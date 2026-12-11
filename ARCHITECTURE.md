@@ -54,21 +54,24 @@ operation roots, Nexus actors, runtime policy, or storage.
 
 ## The exchange layer — `ethos/signal.ethos`, `src/exchange.rs`, `src/accord.rs`
 
-Above the archive, the layer that says which question an answer answers.
+Above the archive, the layer that carries one exchange: a query, and its
+answers and end.
 
-A connection is greeted once. The greeting carries the digest of the
+Every exchange is one connection, dialed by the side that begins it. The
+connection is greeted once, first. The greeting carries the digest of the
 contract's authored Ethos source, computed in a `const fn` so a
 contract's identity is fixed when it is compiled. Two peers agree
 exactly when their sources agree; a mismatch is a typed refusal and
 never a negotiation.
 
-After the greeting a connection carries any number of concurrent
-exchanges. The querying side mints each exchange's identifier and every
-frame the answering side sends names the exchange it belongs to.
-`Dispatch<Q>` is what the querying side sends — `Greet`, `Open`,
-`Abandon`; `Delivery<R>` is what the answering side sends — `Greeted`,
-`Answer`, `End`. Both are generic over the contract's root, so one
-archive carries the envelope and the contract value together.
+After the greeting the connection carries its one query. Every frame on
+it belongs to that one exchange, so no frame names an exchange, and two
+exchanges never wait behind each other. `Dispatch<Q>` is what the querying
+side sends — `Greet`, then `Query`; `Delivery<R>` is what the answering side
+sends — `Greeted`, each `Answer`, then `End` with its `Conclusion`. Both
+are generic over the contract's root, so one archive carries the envelope
+and the contract value together. Closing the connection abandons the
+exchange.
 
 Whether an exchange takes one answer or goes on answering is not on the
 wire: both sides know the contract. A subscription is an exchange that
@@ -76,12 +79,10 @@ goes on answering, its first answer the state on open. A contract whose
 exchange streams must send that first answer even when the state is
 empty, or a peer cannot tell an empty state from a state not yet sent.
 
-`ExchangeLedger` is one connection's exchange state — greeted or not,
-and which identifiers are open — bounded so a peer-driven table cannot
-grow without limit. `ExchangeFault` is the closed vocabulary of what
-goes wrong at this layer, distinct from a contract's own refusals, which
-are ordinary response variants. A fault the answering side cannot
-attribute to an exchange is reported against `CONNECTION_EXCHANGE`.
+`ExchangeFault` is the closed vocabulary of what goes wrong at this layer,
+distinct from a contract's own refusals, which are ordinary response
+variants: a query before the greeting, a greeting or a query after the
+query, an unreadable query, and a subscriber that fell behind.
 
 ## The subscription stream — `src/stream.rs`
 
@@ -91,8 +92,8 @@ holding one `Frame<State, Change>` and a capability yielding a
 once; `Changed` carries one change; `Lagged` carries the whole state anew,
 a recovery the subscriber goes on from. A subscription is one exchange: each
 frame is sent as one `Delivery::Answer`, and the stream's end is the
-exchange's `Delivery::End` with its `Ending` and `Conclusion`, so the frame
-has no end of its own.
+exchange's `Delivery::End` with its `Conclusion`, so the frame has no end
+of its own.
 `Frame` bears the derives of every generated Output; `Stream` is never a wire
 value. The two are generic and so written once in Rust, as `Vector` is; every
 other type here is declared in `ethos/signal.ethos`.
@@ -120,7 +121,8 @@ not append blindly or repartition zones; repartitioning is a major-version
 event. Schema decisions must remain independent of Rust, LLVM, and the
 current OS.
 
-The v7 exchange layer is the implemented protocol above the rkyv archive.
+The exchange layer, one exchange on each connection since 12.0.0, is the
+implemented protocol above the rkyv archive.
 `DESIGN.md` carries, verbatim, the four sections of the archived legacy
 `signal` repository's architecture document that are worth inheriting. They
 are inherited reasoning, not specification.

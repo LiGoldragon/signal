@@ -1,5 +1,35 @@
 # Upgrades
 
+## 12.0.0 — every exchange is one connection
+
+Every exchange is one connection, dialed by the side that begins it
+(vision:nexus:1). The connection carries its greeting, its one query, and
+the answers and end of that query; a second exchange is a second
+connection. Nothing on the wire names an exchange any more.
+
+Breaking, on the wire and in Rust:
+
+- `Dispatch<Q>` is `Greet(Handshake)` then `Query(Q)`. `Open(Opening<Q>)`
+  and `Abandon(ExchangeId)` are gone: the query is the connection's, and
+  closing the connection abandons it.
+- `Delivery<R>` is `Greeted(HandshakeReceipt)`, `Answer(R)` and
+  `End(Conclusion)`. The `Answer` and `Ending` structs are gone, with their
+  constructors `Ending::completed`, `faulted` and `connection_faulted`.
+- `ExchangeId`, `Exchanged`, `CONNECTION_EXCHANGE`, `FIRST_EXCHANGE`,
+  `MAXIMUM_OPEN_EXCHANGES`, `ExchangeLedger`, `ExchangeCapacityError`, and
+  the traits `Greeted`, `ExchangeTracking`, `ExchangeMinting` and
+  `Successive` are gone.
+- `ExchangeFault` is `GreetingExpected`, `GreetingRepeated`,
+  `QueryRepeated`, `UnreadableQuery` and `Lagged`. `ExchangeInUse`,
+  `UnknownExchange`, `Unanswerable` and `ExchangeLimit` are gone, and
+  `QueryRepeated` is new: a dispatch after the connection's query. The
+  contract digest of `ethos/signal.ethos` changes with it.
+
+To upgrade: a querying side dials one connection for each query, greets,
+sends `Dispatch::Query`, and reads `Delivery::Answer` until
+`Delivery::End`; an answering side serves one query on each connection
+and reads the connection after it only to learn that the peer closed it.
+
 ## 11.2.2 — the versioned interface file is retired
 
 `ethos/interface.ethos`, which restated the identities of

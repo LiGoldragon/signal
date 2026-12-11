@@ -18,8 +18,8 @@ readable aliases create a competing authority and are forbidden.
 their existing zones; do not append blindly or repartition without a major
 version.
 
-The v7 exchange layer in `src/exchange.rs` and `src/accord.rs` is the
-implemented protocol above the archive. Its greeting and exchange vocabulary
+The exchange layer in `src/exchange.rs` and `src/accord.rs`, one exchange on
+each connection, is the implemented protocol above the archive. Its greeting and exchange vocabulary
 are wire contract. `DESIGN.md` is inherited reasoning from the archived legacy
 `signal` repository, not specification.
 

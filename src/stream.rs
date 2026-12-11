@@ -1,13 +1,12 @@
 //! The subscription stream: the frames one subscription yields, and the live
 //! stream that yields them.
 //!
-//! A subscription is one exchange. A Signal whose output answers with a
-//! stream (`Stream<State Change>` in its Ethos) generates an `Output` variant
-//! holding one [`Frame`] and a capability yielding a [`Stream`]. The answering
-//! side reads the stream and sends each frame as one `Delivery::Answer` of the
-//! subscription's exchange; when the stream finishes, it sends
-//! `Delivery::End` with the exchange's `Ending` and its `Conclusion`. Several
-//! streams share a connection as exchanges do.
+//! A subscription is one exchange, on a connection of its own. A Signal whose
+//! output answers with a stream (`Stream<State Change>` in its Ethos)
+//! generates an `Output` variant holding one [`Frame`] and a capability
+//! yielding a [`Stream`]. The answering side reads the stream and sends each
+//! frame as one `Delivery::Answer` on the subscription's connection; when the
+//! stream finishes, it sends `Delivery::End` with its `Conclusion`.
 //!
 //! The frames of one stream come in this order:
 //!

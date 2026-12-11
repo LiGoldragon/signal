@@ -5,14 +5,14 @@
 //! This crate owns the four pieces every component shares — the portable
 //! [`Signal`] frame and its kinds, the wire framing that carries it, and
 //! the cross-component taxonomy generated from `ethos/signal.ethos`, plus the
-//! exchange layer that attributes concurrent work on a connection.
+//! exchange layer that carries one exchange on each connection.
 //!
-//! Above the archive sits the exchange layer: a connection is greeted once,
-//! settling the contract by the digest of its Ethos source, and then carries
-//! any number of concurrent exchanges, each named by an identifier the
-//! querying side mints. One query and one response is an exchange that ends
-//! after one answer; a subscription is an exchange that goes on answering.
-//! See [`exchange`] for what the layer deliberately does not carry.
+//! Above the archive sits the exchange layer: every exchange is one
+//! connection, dialed by the side that begins it, greeted once to settle the
+//! contract by the digest of its Ethos source, and carrying one query. One
+//! query and one response is an exchange that ends after one answer; a
+//! subscription is an exchange that goes on answering. See [`exchange`] for
+//! what the layer deliberately does not carry.
 //!
 //! A subscription's answers are the frames of a [`Stream`]: the state on
 //! open, each change, the state anew after a lag, and how it ended. See

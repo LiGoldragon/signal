@@ -104,10 +104,6 @@ pub struct ComponentClassification {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct ExchangeId(pub i64);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct ContractDigest(pub i64);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -134,10 +130,7 @@ pub enum HandshakeReceipt {
 pub enum ExchangeFault {
     GreetingExpected,
     GreetingRepeated,
-    ExchangeInUse,
-    UnknownExchange,
-    Unanswerable(ExchangeId),
-    ExchangeLimit,
+    QueryRepeated,
     UnreadableQuery,
     Lagged,
 }

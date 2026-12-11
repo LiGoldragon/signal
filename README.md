@@ -20,8 +20,9 @@ This crate owns five things and nothing else:
 - **The shared taxonomy.** The closed component roster, authorized-object
   classification and interest, and typed reachability, generated from
   `ethos/signal.ethos`.
-- **The exchange layer.** A contract greeting and concurrent positive-numbered
-  exchanges attribute every query, answer and ending on one connection.
+- **The exchange layer.** Every exchange is one connection, dialed by the
+  side that begins it: a contract greeting, one query, its answers and its
+  end.
 - **The subscription stream.** `Frame<State, Change>` is one frame of a
   subscription — the state on open, a change, the state anew after a lag —
   carried on the wire inside an Output; `Stream<State, Change>` is
@@ -37,7 +38,7 @@ Contracts import these identities.
 `ethos/library.ethos` for the traits; `build.rs` checks each checked-in Rust
 projection in `src/generated/` against its source.
 
-The v7 exchange layer is the implemented protocol above the archive.
+The exchange layer is the implemented protocol above the archive.
 `DESIGN.md` carries the reasoning inherited from the archived legacy `signal`
 repository; it is inheritance, not specification.
 

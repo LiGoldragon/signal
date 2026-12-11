@@ -1194,7 +1194,7 @@ rec {
       };
       "signal" = rec {
         crateName = "signal";
-        version = "11.2.2";
+        version = "12.0.0";
         edition = "2024";
         links = "signal";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
