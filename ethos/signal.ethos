@@ -17,7 +17,6 @@ Signal
   ComponentClassification.{ Differentiator AuthorizedObjectInterest }
   ContractDigest.Integer
   Handshake.{ ContractDigest }
-  HandshakeRejection.[ ContractMismatch.ContractDigest ]
-  HandshakeReceipt.[ Greeted.ContractDigest  GreetingRefused.HandshakeRejection ]
+  HandshakeReceipt.[ Greeted.ContractDigest  ContractMismatch.ContractDigest ]
   ExchangeFault.[ GreetingExpected  GreetingRepeated  QueryRepeated  UnreadableQuery  Lagged ]
   Conclusion.[ Completed  Faulted.ExchangeFault ] ]

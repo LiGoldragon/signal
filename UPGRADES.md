@@ -1,5 +1,31 @@
 # Upgrades
 
+## 13.0.0 — one codec for the whole train
+
+Signal takes the datom-codec, protos and ethos-zero that every crate of the
+train takes, so a graph holding signal, nexus and translator holds one of
+each. Before this, signal 12.0.0 brought datom-codec 0.35.0 and protos
+0.34.2 while nexus and translator brought 0.33.1 and 0.33.0, and their datom
+traits were two traits: a contract holding a signal kind, such as
+`signal::Frame`, could not be served as text.
+
+- datom-codec 0.40.0 (740e59ca), protos 0.37.0 (e1d7e966), and the generator ethos-zero
+  36.0.0 (e6081fcc). The generated files are regenerated with it.
+- The derive is `datom_codec::Compositional`; the trait `Composing` stays.
+- Breaking, on the wire and in Rust: `HandshakeRejection` is gone, since
+  an enum of one variant is refused. The receipt is
+  `HandshakeReceipt.[ Greeted.ContractDigest ContractMismatch.ContractDigest ]`:
+  `HandshakeReceipt::GreetingRefused(HandshakeRejection::ContractMismatch(d))`
+  is now `HandshakeReceipt::ContractMismatch(d)`. A `Greeted` receipt is
+  archived as before; a refusal's archive and its datom text change.
+
+The greeting's digest hashes each contract's own source, so a contract
+whose `.ethos` is unchanged keeps its digest. The digest of
+`ethos/signal.ethos` itself changes.
+
+To upgrade: take signal 13.0.0 with the same datom-codec and protos, match
+`HandshakeReceipt::ContractMismatch`, and derive `Compositional`.
+
 ## 12.0.0 — every exchange is one connection
 
 Every exchange is one connection, dialed by the side that begins it

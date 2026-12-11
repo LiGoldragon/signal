@@ -9,7 +9,7 @@ use signal::{
     AuthorizedObjectInterest, AuthorizedObjectKind, ByteViewable, ComponentClassification,
     ComponentKind, ComponentObjectInterest, Conclusion, ContractDigest, Contracted, Delivery,
     Differentiator, Dispatch, ExchangeFault, FrameCapacity, FrameReading, FrameWriting, Handshake,
-    HandshakeReceipt, HandshakeRejection, Restorable, Signal, Signalizable,
+    HandshakeReceipt, Restorable, Signal, Signalizable,
 };
 
 /// A stand-in contract. Its query and response roots are real generated
@@ -96,7 +96,7 @@ fn two_peers_built_from_the_same_source_settle_the_connection() {
 fn two_peers_built_from_different_sources_refuse_each_other() {
     assert_eq!(
         Ping::receipt(&Pong::greeting()),
-        HandshakeReceipt::GreetingRefused(HandshakeRejection::ContractMismatch(PING_DIGEST))
+        HandshakeReceipt::ContractMismatch(PING_DIGEST)
     );
     assert_ne!(Pong::contract_digest(), Ping::contract_digest());
 }

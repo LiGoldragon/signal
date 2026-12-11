@@ -20,7 +20,7 @@
 //! negotiation. There is no accepted-range, no minor-version tolerance and no
 //! compatibility path: two peers built from different sources do not talk.
 
-use crate::generated::{ContractDigest, Handshake, HandshakeReceipt, HandshakeRejection};
+use crate::generated::{ContractDigest, Handshake, HandshakeReceipt};
 
 /// A contract root names the authored Ethos source it was generated from.
 ///
@@ -52,7 +52,7 @@ pub trait Contracted {
         if greeting.contract_digest == own {
             HandshakeReceipt::Greeted(own)
         } else {
-            HandshakeReceipt::GreetingRefused(HandshakeRejection::ContractMismatch(own))
+            HandshakeReceipt::ContractMismatch(own)
         }
     }
 }
