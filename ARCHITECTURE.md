@@ -113,9 +113,12 @@ section, and generated into `src/generated/library.rs`. It lives apart from
 ## Authority and projection
 
 `ethos/signal.ethos` is the canonical schema source, and `ethos/library.ethos`
-the source of the traits. `build.rs` generates from each with `ethos-zero` and
-asserts the result equals the checked-in `src/generated/signal.rs` and
-`src/generated/library.rs`, so neither projection can drift from its source.
+the source of the traits. The Nix gate generates from each with the pinned
+`ethos-zero` and compares the result byte for byte with the checked-in
+`src/generated/signal.rs` and `src/generated/library.rs`, so neither
+projection can drift from its source. The check is in Nix, not in `build.rs`:
+`links = "signal"` admits one Signal in a Cargo graph, and a generator that
+reaches Signal could not be built into Signal's own build.
 
 ## Evolution
 

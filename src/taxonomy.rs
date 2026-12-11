@@ -1,6 +1,6 @@
 //! Behavior over the generated cross-component taxonomy.
 
-use crate::generated::{AuthorizedObjectInterest, AuthorizedObjectReference};
+use crate::generated::signal::{AuthorizedObjectInterest, AuthorizedObjectReference};
 
 /// Tests whether an authorized object is selected by a shared interest.
 pub trait InterestMatchable {

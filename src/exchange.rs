@@ -31,8 +31,9 @@
 //! - **No cursor, demand credit or buffer bound.** A stream socket already
 //!   applies backpressure, and a Nexus that must not block on a slow
 //!   subscriber has exactly one thing to say that the socket cannot:
-//!   that it fell behind. [`ExchangeFault::Lagged`] says it, and the
-//!   recovery is to open the exchange again — which, by the subscription's
+//!   that it fell behind.
+//!   [`ExchangeFault::Lagged`](crate::ExchangeFault::Lagged) says it, and
+//!   the recovery is to open the exchange again — which, by the subscription's
 //!   own semantics, delivers the state on open. Reactive-streams credit and
 //!   `signal-mind`'s `SubscriptionCursor`/`SubscriptionDemandCredit`/
 //!   `SubscriptionBufferBound` are what a contract declares when the
@@ -50,7 +51,7 @@
 //!   router needs a per-frame discriminator, and that belongs to the router's
 //!   own contract, which addresses a [`crate::ComponentKind`].
 
-use crate::generated::{Conclusion, Handshake, HandshakeReceipt};
+use crate::generated::signal::{Conclusion, Handshake, HandshakeReceipt};
 
 /// What the querying side of a connection sends: its greeting, then its one
 /// query.

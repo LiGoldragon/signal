@@ -14,3 +14,8 @@ pub trait Following {
     where
         Self: Sized;
 }
+#[rustfmt::skip]
+pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+    ::signal::ContractDigest(-7150196898714779203i64),
+    &[],
+);

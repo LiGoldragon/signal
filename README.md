@@ -35,8 +35,8 @@ It owns no operations, no Nexus, no storage, and no runtime policy.
 Contracts import these identities.
 
 `ethos/signal.ethos` is the schema authority for the wire, and
-`ethos/library.ethos` for the traits; `build.rs` checks each checked-in Rust
-projection in `src/generated/` against its source.
+`ethos/library.ethos` for the traits; the Nix gate checks each checked-in
+Rust projection in `src/generated/` against its source.
 
 The exchange layer is the implemented protocol above the archive.
 `DESIGN.md` carries the reasoning inherited from the archived legacy `signal`

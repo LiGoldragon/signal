@@ -116,9 +116,19 @@ fn a_digest_is_composed_of_its_own_and_its_imports_in_order() {
 
 #[test]
 fn signals_own_digest_covers_its_library_as_well_as_its_taxonomy() {
-    let taxonomy = Handshake::of_source(signal::STANDARD_SIGNAL_SOURCE).contract_digest;
-    assert_ne!(signal::DIGEST, Handshake::composed(taxonomy, &[]));
+    let taxonomy = signal::generated::signal::DIGEST;
+    let library = signal::generated::library::DIGEST;
+    assert_eq!(signal::DIGEST, Handshake::composed(taxonomy, &[library]));
     assert_ne!(signal::DIGEST, taxonomy);
+    assert_ne!(signal::DIGEST, library);
+}
+
+/// The value every contract importing `:signal:` composes. It moves only
+/// when Signal's Ethos or the generator's digest rule moves, and such a move
+/// moves every importer's greeting.
+#[test]
+fn signals_own_digest_is_the_released_value() {
+    assert_eq!(signal::DIGEST, ContractDigest(8_227_548_357_521_855_210));
 }
 
 #[test]

@@ -29,7 +29,7 @@
 //! negotiation. There is no accepted-range, no minor-version tolerance and no
 //! compatibility path: two peers built from different sources do not talk.
 
-use crate::generated::{ContractDigest, Handshake, HandshakeReceipt};
+use crate::generated::signal::{ContractDigest, Handshake, HandshakeReceipt};
 
 /// A contract root carries the digest of the wire it was generated from.
 ///
