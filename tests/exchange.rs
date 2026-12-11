@@ -29,15 +29,18 @@ const PONG_SOURCE: &str = "Signal\n[]\n[]\n[]\n[ Pong.Integer ]\n";
 /// outside the crate under test.
 const PING_DIGEST: ContractDigest = ContractDigest(-501_540_396_992_439_027);
 
+/// The same over [`PONG_SOURCE`], from the same oracle.
+const PONG_DIGEST: ContractDigest = ContractDigest(-6_480_425_567_781_039_429);
+
 struct Ping;
 struct Pong;
 
 impl Contracted for Ping {
-    const CONTRACT_SOURCE: &'static str = PING_SOURCE;
+    const CONTRACT_DIGEST: ContractDigest = Handshake::of_source(PING_SOURCE).contract_digest;
 }
 
 impl Contracted for Pong {
-    const CONTRACT_SOURCE: &'static str = PONG_SOURCE;
+    const CONTRACT_DIGEST: ContractDigest = Handshake::of_source(PONG_SOURCE).contract_digest;
 }
 
 fn query() -> Query {
@@ -74,14 +77,48 @@ where
 }
 
 #[test]
-fn a_contract_is_identified_by_the_digest_of_its_own_authored_source() {
-    assert_eq!(Ping::contract_digest(), PING_DIGEST);
+fn a_contract_is_identified_by_the_digest_it_carries() {
+    assert_eq!(Ping::CONTRACT_DIGEST, PING_DIGEST);
+    assert_eq!(Pong::CONTRACT_DIGEST, PONG_DIGEST);
     assert_eq!(
         Ping::greeting(),
         Handshake {
             contract_digest: PING_DIGEST
         }
     );
+}
+
+/// Composed in a constant, as ethos-zero emits a namespace's `DIGEST`; each
+/// value is the same Python oracle's, over the eight little-endian bytes of
+/// each digest in turn.
+const PING_ALONE: ContractDigest = Handshake::composed(PING_DIGEST, &[]);
+const PING_IMPORTING_PONG: ContractDigest = Handshake::composed(PING_DIGEST, &[PONG_DIGEST]);
+const PONG_IMPORTING_PING: ContractDigest = Handshake::composed(PONG_DIGEST, &[PING_DIGEST]);
+const PING_IMPORTING_PONG_THEN_PING: ContractDigest =
+    Handshake::composed(PING_DIGEST, &[PONG_DIGEST, PING_DIGEST]);
+
+#[test]
+fn a_digest_is_composed_of_its_own_and_its_imports_in_order() {
+    assert_eq!(PING_ALONE, ContractDigest(899_012_447_579_026_464));
+    assert_eq!(
+        PING_IMPORTING_PONG,
+        ContractDigest(-6_008_432_609_496_819_231)
+    );
+    assert_eq!(
+        PONG_IMPORTING_PING,
+        ContractDigest(-6_224_387_475_803_763_167)
+    );
+    assert_eq!(
+        PING_IMPORTING_PONG_THEN_PING,
+        ContractDigest(5_891_784_567_542_636_772)
+    );
+}
+
+#[test]
+fn signals_own_digest_covers_its_library_as_well_as_its_taxonomy() {
+    let taxonomy = Handshake::of_source(signal::STANDARD_SIGNAL_SOURCE).contract_digest;
+    assert_ne!(signal::DIGEST, Handshake::composed(taxonomy, &[]));
+    assert_ne!(signal::DIGEST, taxonomy);
 }
 
 #[test]
@@ -98,7 +135,7 @@ fn two_peers_built_from_different_sources_refuse_each_other() {
         Ping::receipt(&Pong::greeting()),
         HandshakeReceipt::ContractMismatch(PING_DIGEST)
     );
-    assert_ne!(Pong::contract_digest(), Ping::contract_digest());
+    assert_ne!(Pong::CONTRACT_DIGEST, Ping::CONTRACT_DIGEST);
 }
 
 #[test]
@@ -126,7 +163,7 @@ fn the_connections_one_query_crosses_the_wire_whole() {
 fn a_subscription_answers_in_order_on_its_own_connection_then_ends() {
     let capacity = FrameCapacity::default();
     let sent: Vec<Delivery<Response>> = vec![
-        Delivery::Greeted(HandshakeReceipt::Greeted(Ping::contract_digest())),
+        Delivery::Greeted(HandshakeReceipt::Greeted(Ping::CONTRACT_DIGEST)),
         // the state on open
         Delivery::Answer(response()),
         // two changes

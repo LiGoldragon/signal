@@ -59,10 +59,14 @@ answers and end.
 
 Every exchange is one connection, dialed by the side that begins it. The
 connection is greeted once, first. The greeting carries the digest of the
-contract's authored Ethos source, computed in a `const fn` so a
-contract's identity is fixed when it is compiled. Two peers agree
-exactly when their sources agree; a mismatch is a typed refusal and
-never a negotiation.
+wire the contract carries: its own declaration's digest composed, by
+`Handshake::composed`, with the digest of every namespace it imports,
+each of those composed the same way, all in a `const fn` so a contract's
+identity is fixed when it is compiled. ethos-zero emits a `DIGEST`
+beside each namespace it generates; Signal's own, at its root, composes
+its taxonomy with its Library. Two peers agree exactly when everything
+their contracts reach agrees; a mismatch is a typed refusal and never a
+negotiation.
 
 After the greeting the connection carries its one query. Every frame on
 it belongs to that one exchange, so no frame names an exchange, and two
@@ -104,8 +108,7 @@ publishes, and the subscriber each `Changed` it receives, by the same fold, so
 the trait is part of what a subscription says. It is declared in
 `ethos/library.ethos`, a Library root, because a Signal root holds no traits
 section, and generated into `src/generated/library.rs`. It lives apart from
-`ethos/signal.ethos` so the contract digest, taken over that source, is
-unchanged.
+`ethos/signal.ethos`; Signal's `DIGEST` covers both files.
 
 ## Authority and projection
 

@@ -9,7 +9,7 @@
 //!
 //! Above the archive sits the exchange layer: every exchange is one
 //! connection, dialed by the side that begins it, greeted once to settle the
-//! contract by the digest of its Ethos source, and carrying one query. One
+//! contract by the digest of the wire it carries, and carrying one query. One
 //! query and one response is an exchange that ends after one answer; a
 //! subscription is an exchange that goes on answering. See [`exchange`] for
 //! what the layer deliberately does not carry.
@@ -38,3 +38,14 @@ pub use taxonomy::*;
 pub const STANDARD_SIGNAL_SOURCE: &str = include_str!("../ethos/signal.ethos");
 /// The Rust projection generated from [`STANDARD_SIGNAL_SOURCE`].
 pub const STANDARD_SIGNAL_RUST: &str = include_str!("generated/signal.rs");
+/// The authored Ethos source of the shared Library.
+pub const STANDARD_LIBRARY_SOURCE: &str = include_str!("../ethos/library.ethos");
+
+/// Signal's own digest, which a contract importing from Signal composes into
+/// its own: the taxonomy's, composed with the Library's, each over its
+/// authored source. Written by hand until Signal's generator emits a
+/// `DIGEST` beside each of its two namespaces.
+pub const DIGEST: ContractDigest = Handshake::composed(
+    Handshake::of_source(STANDARD_SIGNAL_SOURCE).contract_digest,
+    &[Handshake::of_source(STANDARD_LIBRARY_SOURCE).contract_digest],
+);
