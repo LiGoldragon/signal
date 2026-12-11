@@ -64,7 +64,7 @@
               }
             );
           runtime = features: reached (rootDependencies signal.dependencies features) [ "dependencies" ];
-          building = reached (rootDependencies signal.buildDependencies [ ]) [
+          building = reached (rootDependencies (signal.buildDependencies or [ ]) [ ]) [
             "dependencies"
             "buildDependencies"
           ];
