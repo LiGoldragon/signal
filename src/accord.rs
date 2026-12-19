@@ -119,10 +119,11 @@ impl Handshake {
         }
     }
 
-    /// A namespace's digest: FNV-1a over the eight little-endian bytes of
-    /// `own`, its own declaration's digest, then over those of each of
-    /// `imports`, the digests of the namespaces it imports, in the order it
-    /// imports them.
+    /// FNV-1a over the eight little-endian bytes of `own`, then over those
+    /// of each digest in `imports`, in order. For a generated type, these
+    /// are its declaration's digest and the digests of the types it names.
+    /// For a Signal's greeting, they are the `Input` type's digest and the
+    /// single `Output` type's digest.
     pub const fn composed(own: ContractDigest, imports: &[ContractDigest]) -> ContractDigest {
         let mut absorbing = Absorbing::BASIS.absorbed(&own.0.to_le_bytes());
         let mut at = 0;

@@ -1,5 +1,11 @@
 # Upgrades
 
+## 18.1.5 — document the greeting's inputs
+
+The architecture and `Handshake::composed` now describe the generated
+per-type composition and the greeting's separate Input and Output digests.
+No code behavior, digest value, wire format or signal file format changes.
+
 ## 18.1.3 — a Signal file ends at its frame
 
 A Signal file with bytes after its frame is refused as

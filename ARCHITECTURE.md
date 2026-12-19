@@ -77,20 +77,20 @@ Above the archive, the layer that carries one exchange: a query, and its
 answers and end.
 
 Every exchange is one connection, dialed by the side that begins it. The
-connection is greeted once, first. The greeting carries the digest of the
-wire the contract carries: its own declaration's digest composed, by
-`Handshake::composed`, with the digest of every namespace it imports,
-each of those composed the same way, all in a `const fn` so a contract's
-identity is fixed when it is compiled. Two peers agree exactly when everything
-their contracts reach agrees; a mismatch is a typed refusal and never a
-negotiation.
+connection is greeted once, first. Ethos Zero gives each type, including
+`Input` and `Output`, its own `Contracted::CONTRACT_DIGEST`: it passes the
+digest of the canonical declaration and the digests of the types it names,
+in order, to `Handshake::composed`. An imported type gives its own digest,
+not the digest of its namespace. A type already entered on the current
+path contributes its name instead of being entered again.
 
-The greeting is the Signal's alone, borne apart from the digest of its
-`Input` (ethos-digest 0.3.0). Every type, `Input` too, bears its own digest
-as `Contracted::CONTRACT_DIGEST`. A Signal bears its greeting as
-`Greeting::GREETING`, the digest of its `Input` composed with that of its
-`Output`; `Greeting::greeting()` and `Greeting::receipt()` open and answer a
-connection with it. Neither trait is a supertrait of the other.
+The Signal's greeting is separate from the digest of its `Input`. Ethos
+Zero gives `Input` a `Greeting::GREETING` by passing its type digest and
+the single `Output` type digest to `Handshake::composed`. This `const fn`
+fixes the greeting at compile time; declarations reached by neither type
+do not enter it. `Greeting::greeting()` opens a connection with it, and
+`Greeting::receipt()` answers a mismatch with a typed refusal, never a
+negotiation. Neither trait is a supertrait of the other.
 
 After the greeting the connection carries its one query. Every frame on
 it belongs to that one exchange, so no frame names an exchange, and two
