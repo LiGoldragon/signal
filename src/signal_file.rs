@@ -189,7 +189,7 @@ impl SignalFile {
     }
 
     /// Write `value` whole to the `.next` sibling, then rename it into place.
-    /// A write that fails removes the sibling and leaves the file as it was.
+    /// A write that fails tries to remove the sibling and leaves the file as it was.
     pub fn write<T>(&self, value: &T) -> Result<(), SignalFileRefusal>
     where
         T: Contracted + Signalizable,
@@ -208,13 +208,22 @@ impl SignalFile {
     {
         let next = self.next_path();
         let written = self.written_to(&next, value, capacity);
-        if written.is_err()
-            && let Err(error) = std::fs::remove_file(&next)
-            && error.kind() != ErrorKind::NotFound
-        {
-            eprintln!("signal file: {} not removed: {error}", next.display());
+        if written.is_err() {
+            Self::discard_staged_write(&next);
         }
         written
+    }
+
+    /// At startup, before any writer uses the file, discard the staged write
+    /// and read only the final file. Cleanup errors are reported without
+    /// preventing the read.
+    pub fn read_at_startup<T>(&self) -> Result<T, SignalFileRefusal>
+    where
+        T: Contracted,
+        Signal<T>: Restorable<T>,
+    {
+        Self::discard_staged_write(&self.next_path());
+        self.read()
     }
 
     /// Read the file at this path as `T`, and as nothing else.
@@ -239,6 +248,14 @@ impl SignalFile {
         let mut file =
             File::open(&self.path).map_err(|error| SignalFileRefusal::Unreadable(error.kind()))?;
         file.read_signal_file_within(capacity, depth)
+    }
+
+    fn discard_staged_write(next: &Path) {
+        if let Err(error) = std::fs::remove_file(next)
+            && error.kind() != ErrorKind::NotFound
+        {
+            eprintln!("signal file: {} not removed: {error}", next.display());
+        }
     }
 
     fn written_to<T>(

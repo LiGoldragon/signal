@@ -1,5 +1,13 @@
 # Upgrades
 
+## 18.1.7 — discard an abandoned Signal file write at startup
+
+`SignalFile::read_at_startup` removes the `.next` sibling before reading
+the final file. It never reads or promotes the sibling. Cleanup errors are
+reported and do not replace the final read's result. Use this operation
+before writers start; ordinary reads do not remove anything. No wire or
+file format changes.
+
 ## 18.1.6 — clarify recursive digest contributions
 
 The architecture and API docs distinguish a type's own digest from the

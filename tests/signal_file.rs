@@ -160,6 +160,44 @@ fn an_absent_file_is_refused_as_unreadable_not_found() {
 }
 
 #[test]
+fn only_the_startup_read_discards_the_staged_write() {
+    let directory = Directory::named("startup");
+    let file = directory.file("matrix");
+    file.write(&endpoint()).expect("write final");
+    let staged = NetworkEndpoint {
+        network_port: NetworkPort(7475),
+        ..endpoint()
+    };
+    let next = SignalFile::from(file.next_path());
+    next.write(&staged).expect("write staged");
+
+    assert_eq!(file.read::<NetworkEndpoint>().expect("read"), endpoint());
+    assert_eq!(
+        next.read::<NetworkEndpoint>().expect("staged remains"),
+        staged
+    );
+    assert_eq!(
+        file.read_at_startup::<NetworkEndpoint>().expect("start"),
+        endpoint()
+    );
+    assert!(!next.path().exists());
+}
+
+#[test]
+fn a_cleanup_error_does_not_prevent_reading_the_final_file() {
+    let directory = Directory::named("cleanup-error");
+    let file = directory.file("matrix");
+    file.write(&endpoint()).expect("write final");
+    fs::create_dir(file.next_path()).expect("block file removal");
+
+    assert_eq!(
+        file.read_at_startup::<NetworkEndpoint>().expect("start"),
+        endpoint()
+    );
+    assert!(file.next_path().is_dir());
+}
+
+#[test]
 fn the_next_file_does_not_remain_after_a_write() {
     let directory = Directory::named("next");
     let file = directory.file("matrix");

@@ -53,7 +53,10 @@ Any bytes after that one frame are refused as `SignalFileRefusal::TrailingBytes`
 
 `SignalFileWriting` and `SignalFileReading` are borne by any blocking byte
 sink and source. `SignalFile` is the file at one path: it writes whole to a
-sibling ending `.next`, syncs it and renames it into place, and reads a path.
+sibling ending `.next`, syncs it and renames it into place. A startup read
+discards the sibling before reading only the final path; ordinary reads
+leave the sibling alone. A cleanup error is reported without stopping the
+read.
 Its types are written by hand, as the framing's are, since they hold a path
 and an I/O error kind; the digest it carries is the generated
 `ContractDigest`.
