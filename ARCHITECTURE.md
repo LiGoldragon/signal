@@ -39,6 +39,24 @@ Big-endian is kept, following `triad-runtime`, the legacy signal
 architecture document, and network byte order. `triad-runtime` keeps its
 own streaming path.
 
+## The signal file — `src/signal_file.rs`
+
+A signal file is a value of one type kept in a file: the digest of the type,
+`Contracted::CONTRACT_DIGEST`, in eight little-endian bytes, and then the
+value as one frame, exactly what `FrameWriting::write_frame` writes. It is
+read the way a peer is greeted: the digest first, and a file whose digest is
+not the type's own is refused as `SignalFileRefusal::Foreign`, carrying the
+digest found. There is no upgrade and no reading as one type and then
+another. The value after the digest is read under the frame's bounds,
+`MAXIMUM_SIGNAL_BYTES` and `MAXIMUM_SIGNAL_DEPTH`, and restored as frames are.
+
+`SignalFileWriting` and `SignalFileReading` are borne by any blocking byte
+sink and source. `SignalFile` is the file at one path: it writes whole to a
+sibling ending `.next`, syncs it and renames it into place, and reads a path.
+Its types are written by hand, as the framing's are, since they hold a path
+and an I/O error kind; the digest it carries is the generated
+`ContractDigest`.
+
 ## The taxonomy — `ethos/signal.ethos`, `src/generated/`, `src/taxonomy.rs`
 
 - `ComponentKind`: one closed roster partitioned into Core, Messaging,

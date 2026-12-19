@@ -1,5 +1,43 @@
 # Upgrades
 
+## 18.1.0 — the signal file
+
+A new piece, `src/signal_file.rs`, beside the frame, reads and writes a signal
+file: a Nexus's Matrix file, or its `configuration.signal`. The file begins
+with the digest of the type it holds, as a connection begins with its
+greeting, and then the value as one frame. A file whose digest is not the
+type's own is refused, with no upgrade and no reading as one type and then
+another.
+
+- New: `SignalFileWriting::write_signal_file(&value)` and
+  `SignalFileReading::read_signal_file::<T>()`, borne by any blocking
+  `Write` and `Read` as `FrameWriting` and `FrameReading` are; each has a
+  `_within` form that states the `FrameCapacity` (and, reading, the
+  `SignalDepth`). The defaults are the frame's: `MAXIMUM_SIGNAL_BYTES` and
+  `MAXIMUM_SIGNAL_DEPTH`.
+- New: `SignalFile`, a file at one path: `SignalFile::from(PathBuf)`,
+  `path()`, `next_path()`, `write(&value)` and `read::<T>()` (with
+  `write_within` and `read_within`). `write` writes whole to the sibling
+  ending `.next`, syncs it and renames it into place; a failed write removes
+  the sibling and leaves the file as it was.
+- New: `SignalFileRefusal`, what a caller reports (the Nexus then does not
+  start): `Foreign { found: ContractDigest }`, `Unreadable(ErrorKind)` (the
+  file absent or unreadable, a digest cut short), `Unwritable(ErrorKind)`,
+  `Unframed(FrameError)` (a frame cut short, past its capacity),
+  `Unrestorable(Error)` and `Unarchivable(Error)`.
+- New constants: `SIGNAL_FILE_DIGEST_BYTES` (8) and
+  `SIGNAL_FILE_NEXT_ENDING` (`.next`).
+- Format: the digest is the type's own `Contracted::CONTRACT_DIGEST`, as
+  eight little-endian bytes; the frame after it is exactly what
+  `FrameWriting::write_frame` writes (a four-byte big-endian length, then the
+  rkyv archive).
+- What moves together: nothing. The wire, the greeting and every digest are
+  18.0.0's, and `ethos/` and `src/generated/` are unchanged. The pins are
+  18.0.0's: the same `ethos-zero`, `datom-codec` and `protos`, and no new
+  dependency.
+
+To upgrade: repin signal 18.1.0 where a file is to be kept as a signal file.
+
 ## 18.0.0 — every generated type is Contracted; the DIGESTs are gone
 
 Signal is regenerated at Ethos Zero 52.0.1: every type of signal's own files

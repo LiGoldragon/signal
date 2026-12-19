@@ -6,7 +6,7 @@ Signal is the messaging layer: a message is an rkyv binary archive —
 typed, portable, validated on receive — and frames are length-prefixed on
 the socket. Nothing else rides the wire.
 
-This crate owns five things and nothing else:
+This crate owns six things and nothing else:
 
 - **The portable frame.** `Signal<T>` carries a contract value's rkyv
   bytes with the target contract in its type, and the three kinds every
@@ -17,6 +17,11 @@ This crate owns five things and nothing else:
   length prefix and the 8 MiB body capacity, over blocking byte streams.
   Asynchronous framing over `tokio` streams is the `signal-transport`
   crate, so a contract crate builds signal without `tokio`.
+- **The signal file.** A value kept in a file: the digest of its type, then
+  the value as a frame. `SignalFile` writes whole to a `.next` sibling and
+  renames it into place, and reads a path; a file of another digest is
+  refused as `SignalFileRefusal::Foreign`, with no upgrade. A Nexus's Matrix
+  file and `configuration.signal` are signal files.
 - **The shared taxonomy.** The closed component roster, authorized-object
   classification and interest, and typed reachability, generated from
   `ethos/signal.ethos`.

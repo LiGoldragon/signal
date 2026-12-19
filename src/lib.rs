@@ -14,6 +14,9 @@
 //! subscription is an exchange that goes on answering. See [`exchange`] for
 //! what the layer deliberately does not carry.
 //!
+//! A value kept in a file is a signal file: the digest of its type, then the
+//! value as a frame, read only as that type. See [`signal_file`].
+//!
 //! A subscription's answers are the frames of a [`Stream`]: the state on
 //! open, each change, the state anew after a lag, and how it ended. See
 //! [`stream`] for their order.
@@ -27,6 +30,7 @@ pub mod exchange;
 pub mod frame;
 pub mod generated;
 pub mod portable;
+pub mod signal_file;
 pub mod stream;
 pub mod taxonomy;
 
@@ -36,6 +40,7 @@ pub use frame::*;
 pub use generated::library::*;
 pub use generated::signal::*;
 pub use portable::*;
+pub use signal_file::*;
 pub use stream::*;
 pub use taxonomy::*;
 
