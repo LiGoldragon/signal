@@ -18,7 +18,10 @@ fn frames() -> Vec<ReachFrame> {
             host_name: HostName("mirror.test".into()),
             network_port: NetworkPort(443),
         }),
-        Frame::Lagged(vec![ComponentKind::Orchestrate]),
+        Frame::Changed(NetworkEndpoint {
+            host_name: HostName("lojix.test".into()),
+            network_port: NetworkPort(8443),
+        }),
     ]
 }
 
@@ -85,14 +88,12 @@ fn a_subscriber_follows_the_frames_by_the_state_fold() {
         Frame::Opened(Reach(vec![])),
         Frame::Changed(endpoint(1)),
         Frame::Changed(endpoint(2)),
-        Frame::Lagged(Reach(vec![endpoint(3)])),
-        Frame::Changed(endpoint(4)),
     ];
     let held = frames.into_iter().fold(None, |held, frame| match frame {
-        Frame::Opened(state) | Frame::Lagged(state) => Some(state),
+        Frame::Opened(state) => Some(state),
         Frame::Changed(change) => held.map(|state| Reach::after(state, change)),
     });
-    assert_eq!(held, Some(Reach(vec![endpoint(3), endpoint(4)])));
+    assert_eq!(held, Some(Reach(vec![endpoint(1), endpoint(2)])));
 }
 
 #[cfg(feature = "datom")]
@@ -100,7 +101,7 @@ fn a_subscriber_follows_the_frames_by_the_state_fold() {
 fn every_frame_round_trips_through_datom() {
     use datom_codec::{Actualizing, Budget, Datomizable, Potential};
     use protos::{Protosizable, ReaderBudget, Textualizable};
-    let heads = ["Opened.[", "Changed.{", "Lagged.["];
+    let heads = ["Opened.[", "Changed.{", "Changed.{"];
     for (frame, head) in frames().into_iter().zip(heads) {
         let text = frame.datomize(vec![]).protosize().textualize();
         assert!(text.starts_with(head), "{text} opens with {head}");

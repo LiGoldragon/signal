@@ -213,7 +213,6 @@ pub enum ExchangeFault {
     GreetingRepeated,
     QueryRepeated,
     UnreadableQuery,
-    Lagged,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -366,7 +365,7 @@ impl ::signal::Contracted for HandshakeReceipt {
 #[rustfmt::skip]
 impl ::signal::Contracted for ExchangeFault {
     const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-        ::signal::ContractDigest(-2965899725464146248i64),
+        ::signal::ContractDigest(4897849889637197984i64),
         &[],
     );
 }

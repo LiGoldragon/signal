@@ -29,15 +29,12 @@
 //! - **No subscription token, and no abandon.** The connection is the
 //!   token: closing it is how a subscriber unsubscribes.
 //! - **No cursor, demand credit or buffer bound.** A stream socket already
-//!   applies backpressure, and a Nexus that must not block on a slow
-//!   subscriber has exactly one thing to say that the socket cannot:
-//!   that it fell behind.
-//!   [`ExchangeFault::Lagged`](crate::ExchangeFault::Lagged) says it, and
-//!   the recovery is to open the exchange again — which, by the subscription's
-//!   own semantics, delivers the state on open. Reactive-streams credit and
-//!   `signal-mind`'s `SubscriptionCursor`/`SubscriptionDemandCredit`/
-//!   `SubscriptionBufferBound` are what a contract declares when the
-//!   protocol will not say this one thing.
+//!   applies backpressure, and the answering side keeps no queue for a
+//!   subscriber: a slow one misses what came between and is never given
+//!   anything but the newest. Nothing falls behind, so nothing says that it
+//!   did. Reactive-streams credit and `signal-mind`'s
+//!   `SubscriptionCursor`/`SubscriptionDemandCredit`/`SubscriptionBufferBound`
+//!   are what a contract declares when the answering side keeps a queue.
 //! - **No batch.** `signal-frame` made a request a `NonEmpty` of payloads
 //!   and a reply a `NonEmpty` of sub-replies; every receiver in the estate
 //!   refused any length but one, and no site ever constructed anything but

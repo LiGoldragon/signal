@@ -18,5 +18,5 @@ Signal
   ContractDigest.Integer
   Handshake.{ ContractDigest }
   HandshakeReceipt.[ Greeted.ContractDigest  ContractMismatch.ContractDigest ]
-  ExchangeFault.[ GreetingExpected  GreetingRepeated  QueryRepeated  UnreadableQuery  Lagged ]
+  ExchangeFault.[ GreetingExpected  GreetingRepeated  QueryRepeated  UnreadableQuery ]
   Conclusion.[ Completed  Faulted.ExchangeFault ] ]

@@ -15,16 +15,19 @@
 //!   tell an empty state from a state not yet sent.
 //! - [`Frame::Changed`] carries one change to that state, in the order the
 //!   changes happened.
-//! - [`Frame::Lagged`] carries the whole state anew, sent when the subscriber
-//!   fell behind and changes were dropped; the peer replaces what it held and
-//!   goes on from it. It is a recovery, not an end.
+//!
+//! Nothing falls behind, so no frame says it did: the answering side keeps no
+//! queue for a subscriber, and one that is slow misses what came between and
+//! is never given anything but the newest. The answering side tells the state
+//! whole at `Opened`, as its Nexus keeps it, and then each newest `Changed`;
+//! it rebuilds no state and folds by no `Following`.
 //!
 //! A frame says only what an exchange does not already say: the end of a
 //! stream is the end of its exchange, and is no frame.
 //!
-//! The state of a subscription bears [`Following`](crate::Following): each
-//! change is folded into it with `Following::after`, by the answering side as
-//! it publishes and by the subscriber as it receives a `Changed`.
+//! The state a subscriber holds bears [`Following`](crate::Following): it
+//! puts each newest `Changed` in the older's place with `Following::after`.
+//! The answering side does not fold by it.
 //!
 //! [`Frame`] and [`Stream`] are generic over the subscription's state and
 //! change, so they are written here once, as `Vector` is in Rust; every
@@ -47,8 +50,6 @@ pub enum Frame<State, Change> {
     Opened(State),
     /// One change to the state.
     Changed(Change),
-    /// The whole state anew, after the subscriber fell behind.
-    Lagged(State),
 }
 
 /// The live stream of one subscription's frames, held by the answering side.

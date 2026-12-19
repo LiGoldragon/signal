@@ -109,15 +109,17 @@ empty, or a peer cannot tell an empty state from a state not yet sent.
 `ExchangeFault` is the closed vocabulary of what goes wrong at this layer,
 distinct from a contract's own refusals, which are ordinary response
 variants: a query before the greeting, a greeting or a query after the
-query, an unreadable query, and a subscriber that fell behind.
+query, and an unreadable query.
 
 ## The subscription stream — `src/stream.rs`
 
 A Signal whose output answers with a stream generates an `Output` variant
 holding one `Frame<State, Change>` and a capability yielding a
 `Stream<State, Change>`. `Opened` carries the whole state and comes first and
-once; `Changed` carries one change; `Lagged` carries the whole state anew,
-a recovery the subscriber goes on from. A subscription is one exchange: each
+once; `Changed` carries one change. The answering side keeps no queue for a
+subscriber, so nothing falls behind and no frame says it did: a slow
+subscriber misses what came between, and is never given anything but the
+newest. A subscription is one exchange: each
 frame is sent as one `Delivery::Answer`, and the stream's end is the
 exchange's `Delivery::End` with its `Conclusion`, so the frame has no end
 of its own.
@@ -125,10 +127,10 @@ of its own.
 value. The two are generic and so written once in Rust, as `Vector` is; every
 other type here is declared in `ethos/signal.ethos`.
 
-A subscription's state bears `Following`: `after` folds one change into the
-state and yields the state after it. The answering side folds each change it
-publishes, and the subscriber each `Changed` it receives, by the same fold, so
-the trait is part of what a subscription says. It is declared in
+The state a subscriber holds bears `Following`: `after` folds one change into
+the state and yields the state after it, putting each newest `Changed` in the
+older's place. The answering side tells the state whole at `Opened` and then
+each newest, and folds by it no more. It is declared in
 `ethos/library.ethos`, a Library root, because a Signal root holds no traits
 section, and generated into `src/generated/library.rs`. It lives apart from
 `ethos/signal.ethos`.

@@ -189,12 +189,6 @@ fn a_subscription_answers_in_order_on_its_own_connection_then_ends() {
 }
 
 #[test]
-fn a_subscriber_the_answering_side_could_not_keep_current_is_told_so() {
-    let sent: Delivery<Response> = Delivery::End(Conclusion::Faulted(ExchangeFault::Lagged));
-    assert_eq!(across_the_wire(&sent), sent);
-}
-
-#[test]
 fn a_dispatch_after_the_query_ends_the_exchange_naming_what_came() {
     for fault in [
         ExchangeFault::GreetingExpected,
