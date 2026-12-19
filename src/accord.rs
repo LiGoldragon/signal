@@ -1,9 +1,8 @@
 //! Contract identity.
 //!
 //! A contract identifies itself by a digest of the wire it carries: the
-//! digest of its own Ethos declaration, composed with the digest of every
-//! namespace it imports, so a change anywhere in what the contract reaches
-//! moves its greeting. `signal-frame` identified a contract by a
+//! digest of each type its Signal reaches, its own or brought in, so a change
+//! anywhere in what the contract reaches moves its greeting. `signal-frame` identified a contract by a
 //! hand-allocated `ContractId` paired with a `WireRevision` — two registry
 //! numbers no registry maintained, which router then never read. A digest
 //! needs no registry: a contract computes its own identity from the
@@ -24,12 +23,13 @@
 //! two peers built from different sources, and nothing here defends against
 //! a peer choosing its own bytes.
 //!
-//! Each namespace's digest is composed by [`Handshake::composed`] from its
-//! own and its imports', each import's already composed from its own, so the
-//! composition is transitive by construction. ethos-zero emits a `DIGEST`
-//! beside every namespace it generates, and each type carries its own as
-//! [`Contracted::CONTRACT_DIGEST`]; a crate that is not Ethos-made writes
-//! its `DIGEST` by hand, over the source of its wire types.
+//! Each type's digest is composed by [`Handshake::composed`] from the digest
+//! of its own declaration and the digest of each type it names, each already
+//! composed the same way, so the composition is transitive by construction.
+//! ethos-zero emits a [`Contracted`] impl beside every type it generates, and
+//! no digest of a whole namespace or file; a type written by hand bears its
+//! [`Contracted::CONTRACT_DIGEST`] by hand, and one that bears none does not
+//! build where a declaration names it.
 //!
 //! Because the digest is exact, a mismatch is a refusal and never a
 //! negotiation. There is no accepted-range, no minor-version tolerance and no
@@ -47,7 +47,7 @@ use crate::generated::signal::{ContractDigest, Handshake, HandshakeReceipt};
 /// one value of it. The implementor is nonetheless data-bearing, so this is a
 /// trait on a real noun and not a namespace.
 pub trait Contracted {
-    /// The type's own digest, the `DIGEST` ethos-zero emits beside it.
+    /// The type's own digest, which ethos-zero emits in the type's impl.
     const CONTRACT_DIGEST: ContractDigest;
 }
 
