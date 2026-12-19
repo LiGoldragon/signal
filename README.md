@@ -21,8 +21,9 @@ This crate owns five things and nothing else:
   classification and interest, and typed reachability, generated from
   `ethos/signal.ethos`.
 - **The exchange layer.** Every exchange is one connection, dialed by the
-  side that begins it: a contract greeting, one query, its answers and its
-  end.
+  side that begins it: a Signal's greeting, one query, its answers and its
+  end. The greeting is the Signal's alone (`Greeting`), borne apart from the
+  digest every type bears (`Contracted`).
 - **The subscription stream.** `Frame<State, Change>` is one frame of a
   subscription — the state on open, a change, the state anew after a lag —
   carried on the wire inside an Output; `Stream<State, Change>` is

@@ -68,6 +68,13 @@ its taxonomy with its Library. Two peers agree exactly when everything
 their contracts reach agrees; a mismatch is a typed refusal and never a
 negotiation.
 
+The greeting is the Signal's alone, borne apart from the digest of its
+`Input` (ethos-digest 0.3.0). Every type, `Input` too, bears its own digest
+as `Contracted::CONTRACT_DIGEST`. A Signal bears its greeting as
+`Greeting::GREETING`, the digest of its `Input` composed with that of its
+`Output`; `Greeting::greeting()` and `Greeting::receipt()` open and answer a
+connection with it. Neither trait is a supertrait of the other.
+
 After the greeting the connection carries its one query. Every frame on
 it belongs to that one exchange, so no frame names an exchange, and two
 exchanges never wait behind each other. `Dispatch<Q>` is what the querying

@@ -7,8 +7,8 @@ use std::io::Cursor;
 
 use signal::{
     AuthorizedObjectInterest, AuthorizedObjectKind, ByteViewable, ComponentClassification,
-    ComponentKind, ComponentObjectInterest, Conclusion, ContractDigest, Contracted, Delivery,
-    Differentiator, Dispatch, ExchangeFault, FrameCapacity, FrameReading, FrameWriting, Handshake,
+    ComponentKind, ComponentObjectInterest, Conclusion, ContractDigest, Delivery, Differentiator,
+    Dispatch, ExchangeFault, FrameCapacity, FrameReading, FrameWriting, Greeting, Handshake,
     HandshakeReceipt, Restorable, Signal, Signalizable,
 };
 
@@ -35,12 +35,12 @@ const PONG_DIGEST: ContractDigest = ContractDigest(-6_480_425_567_781_039_429);
 struct Ping;
 struct Pong;
 
-impl Contracted for Ping {
-    const CONTRACT_DIGEST: ContractDigest = Handshake::of_source(PING_SOURCE).contract_digest;
+impl Greeting for Ping {
+    const GREETING: ContractDigest = Handshake::of_source(PING_SOURCE).contract_digest;
 }
 
-impl Contracted for Pong {
-    const CONTRACT_DIGEST: ContractDigest = Handshake::of_source(PONG_SOURCE).contract_digest;
+impl Greeting for Pong {
+    const GREETING: ContractDigest = Handshake::of_source(PONG_SOURCE).contract_digest;
 }
 
 fn query() -> Query {
@@ -78,8 +78,8 @@ where
 
 #[test]
 fn a_contract_is_identified_by_the_digest_it_carries() {
-    assert_eq!(Ping::CONTRACT_DIGEST, PING_DIGEST);
-    assert_eq!(Pong::CONTRACT_DIGEST, PONG_DIGEST);
+    assert_eq!(Ping::GREETING, PING_DIGEST);
+    assert_eq!(Pong::GREETING, PONG_DIGEST);
     assert_eq!(
         Ping::greeting(),
         Handshake {
@@ -145,7 +145,7 @@ fn two_peers_built_from_different_sources_refuse_each_other() {
         Ping::receipt(&Pong::greeting()),
         HandshakeReceipt::ContractMismatch(PING_DIGEST)
     );
-    assert_ne!(Pong::CONTRACT_DIGEST, Ping::CONTRACT_DIGEST);
+    assert_ne!(Pong::GREETING, Ping::GREETING);
 }
 
 #[test]
@@ -173,7 +173,7 @@ fn the_connections_one_query_crosses_the_wire_whole() {
 fn a_subscription_answers_in_order_on_its_own_connection_then_ends() {
     let capacity = FrameCapacity::default();
     let sent: Vec<Delivery<Response>> = vec![
-        Delivery::Greeted(HandshakeReceipt::Greeted(Ping::CONTRACT_DIGEST)),
+        Delivery::Greeted(HandshakeReceipt::Greeted(Ping::GREETING)),
         // the state on open
         Delivery::Answer(response()),
         // two changes

@@ -11,6 +11,12 @@
 //! This follows the estate's standing rule that identity is trait-borne and
 //! an encoded form fingerprints itself.
 //!
+//! A type's digest and a Signal's greeting are two things, per ethos-digest
+//! 0.3.0. Every type, `Input` too, bears its own digest, the same wherever it
+//! is named, as [`Contracted::CONTRACT_DIGEST`]. The greeting is the Signal's
+//! alone, borne apart from `Input`'s digest, as [`Greeting::GREETING`]: the
+//! digest of `Input` composed with that of `Output`.
+//!
 //! The digest is FNV-1a, computed in a `const fn`, so a contract's identity
 //! is fixed when it is compiled rather than hashed at every connection — and
 //! the crate every component depends on gains no dependency to carry it. A
@@ -21,8 +27,8 @@
 //! Each namespace's digest is composed by [`Handshake::composed`] from its
 //! own and its imports', each import's already composed from its own, so the
 //! composition is transitive by construction. ethos-zero emits a `DIGEST`
-//! beside every namespace it generates, and the contract's root carries it
-//! as [`Contracted::CONTRACT_DIGEST`]; a crate that is not Ethos-made writes
+//! beside every namespace it generates, and each type carries its own as
+//! [`Contracted::CONTRACT_DIGEST`]; a crate that is not Ethos-made writes
 //! its `DIGEST` by hand, over the source of its wire types.
 //!
 //! Because the digest is exact, a mismatch is a refusal and never a
@@ -31,33 +37,47 @@
 
 use crate::generated::signal::{ContractDigest, Handshake, HandshakeReceipt};
 
-/// A contract root carries the digest of the wire it was generated from.
+/// A type that bears its own digest: the digest of its declaration, composed
+/// with the digest of each type it names. Every type bears one wherever it is
+/// reached, a contract's `Input` as much as any other, and a type written by
+/// hand bears it by hand.
 ///
-/// The exception noted here, per the no-namespace rule: the capabilities take
-/// no receiver, because a contract's identity belongs to the type and not to
-/// any one value of it. The implementor is nonetheless data-bearing — it is
-/// the contract's `Query` or `Response` enum — so this is a trait on a real
-/// noun and not a namespace.
+/// The exception noted here, per the no-namespace rule: the capability takes
+/// no receiver, because a type's identity belongs to the type and not to any
+/// one value of it. The implementor is nonetheless data-bearing, so this is a
+/// trait on a real noun and not a namespace.
 pub trait Contracted {
-    /// The contract's identity: its own declaration's digest composed with
-    /// every namespace it imports, the `DIGEST` ethos-zero emits beside it.
+    /// The type's own digest, the `DIGEST` ethos-zero emits beside it.
     const CONTRACT_DIGEST: ContractDigest;
+}
+
+/// A Signal's greeting, borne apart from the digest of its `Input`: the
+/// digest of `Input` composed with the digest of `Output`, so a change in
+/// either moves it. ethos-zero emits the impl on `Input`, with
+/// `GREETING = Handshake::composed(Input's CONTRACT_DIGEST, &[Output's
+/// CONTRACT_DIGEST])`; a crate that is not Ethos-made writes it by hand.
+///
+/// It is neither a supertrait of [`Contracted`] nor the reverse: a type that
+/// names `Input` takes in `Input`'s digest, never the greeting.
+pub trait Greeting {
+    /// The Signal's greeting digest.
+    const GREETING: ContractDigest;
 
     /// The greeting this side opens a connection with.
     fn greeting() -> Handshake {
         Handshake {
-            contract_digest: Self::CONTRACT_DIGEST,
+            contract_digest: Self::GREETING,
         }
     }
 
     /// The receipt this side answers a peer's greeting with. A digest that
     /// does not match is refused, and the refusal carries this side's own
-    /// digest so the mismatch is legible from either end.
+    /// greeting so the mismatch is legible from either end.
     fn receipt(greeting: &Handshake) -> HandshakeReceipt {
-        if greeting.contract_digest == Self::CONTRACT_DIGEST {
-            HandshakeReceipt::Greeted(Self::CONTRACT_DIGEST)
+        if greeting.contract_digest == Self::GREETING {
+            HandshakeReceipt::Greeted(Self::GREETING)
         } else {
-            HandshakeReceipt::ContractMismatch(Self::CONTRACT_DIGEST)
+            HandshakeReceipt::ContractMismatch(Self::GREETING)
         }
     }
 }
