@@ -49,6 +49,7 @@ not the type's own is refused as `SignalFileRefusal::Foreign`, carrying the
 digest found. There is no upgrade and no reading as one type and then
 another. The value after the digest is read under the frame's bounds,
 `MAXIMUM_SIGNAL_BYTES` and `MAXIMUM_SIGNAL_DEPTH`, and restored as frames are.
+Any bytes after that one frame are refused as `SignalFileRefusal::TrailingBytes`.
 
 `SignalFileWriting` and `SignalFileReading` are borne by any blocking byte
 sink and source. `SignalFile` is the file at one path: it writes whole to a

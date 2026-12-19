@@ -1,6 +1,6 @@
 use std::{
     fs,
-    io::{Cursor, ErrorKind},
+    io::{Cursor, ErrorKind, Write},
     path::PathBuf,
 };
 
@@ -87,6 +87,34 @@ fn a_foreign_file_is_refused_before_its_value_is_read() {
         .read_signal_file::<NetworkEndpoint>()
         .expect_err("refusal");
     assert!(matches!(refusal, SignalFileRefusal::Foreign { found: seen } if seen == found));
+}
+
+#[test]
+fn trailing_bytes_are_refused_at_a_path() {
+    let directory = Directory::named("trailing");
+    let file = directory.file("matrix");
+    file.write(&endpoint()).expect("write");
+    fs::OpenOptions::new()
+        .append(true)
+        .open(file.path())
+        .expect("open")
+        .write_all(&[0])
+        .expect("append");
+    assert!(matches!(
+        file.read::<NetworkEndpoint>(),
+        Err(SignalFileRefusal::TrailingBytes)
+    ));
+}
+
+#[test]
+fn a_second_signal_file_on_the_same_byte_source_is_trailing_bytes() {
+    let mut bytes = Vec::new();
+    bytes.write_signal_file(&endpoint()).expect("write");
+    bytes.write_signal_file(&endpoint()).expect("write again");
+    assert!(matches!(
+        Cursor::new(bytes).read_signal_file::<NetworkEndpoint>(),
+        Err(SignalFileRefusal::TrailingBytes)
+    ));
 }
 
 #[test]

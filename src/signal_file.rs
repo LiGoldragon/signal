@@ -13,7 +13,7 @@
 //! greeting does not match is. There is no upgrade and no reading as one type
 //! and then another to see which fits: a file of another digest is read by
 //! the build that wrote it, or not at all. A refusal is the caller's to
-//! report; the code that finds it goes on.
+//! report; the code that finds it goes on. The frame must end at EOF.
 //!
 //! [`SignalFileWriting`] and [`SignalFileReading`] are borne by any blocking
 //! byte sink and source, as [`FrameWriting`] and [`FrameReading`] are.
@@ -60,6 +60,9 @@ pub enum SignalFileRefusal {
     /// The frame after the digest could not be read or written.
     #[error("signal file frame refused: {0}")]
     Unframed(#[from] FrameError),
+    /// The frame is followed by at least one byte.
+    #[error("signal file has trailing bytes after its frame")]
+    TrailingBytes,
     /// The frame was read and does not restore as the type.
     #[error("signal file value could not be restored: {0}")]
     Unrestorable(Error),
@@ -106,7 +109,7 @@ impl<W: Write> SignalFileWriting for W {
 }
 
 /// A blocking byte source yields one signal file: it reads the digest, refuses
-/// any but the type's own, then reads the value.
+/// any but the type's own, then reads the value and requires EOF.
 pub trait SignalFileReading {
     fn read_signal_file<T>(&mut self) -> Result<T, SignalFileRefusal>
     where
@@ -146,6 +149,15 @@ impl<R: Read> SignalFileReading for R {
             return Err(SignalFileRefusal::Foreign { found });
         }
         let body = self.read_frame(capacity)?;
+        let mut trailing = [0_u8; 1];
+        loop {
+            match self.read(&mut trailing) {
+                Ok(0) => break,
+                Ok(_) => return Err(SignalFileRefusal::TrailingBytes),
+                Err(error) if error.kind() == ErrorKind::Interrupted => (),
+                Err(error) => return Err(SignalFileRefusal::Unreadable(error.kind())),
+            }
+        }
         Signal::<T>::from(Vec::from(body))
             .restore_within(depth)
             .map_err(SignalFileRefusal::Unrestorable)

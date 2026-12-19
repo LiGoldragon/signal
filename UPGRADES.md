@@ -1,5 +1,12 @@
 # Upgrades
 
+## 18.1.3 — a Signal file ends at its frame
+
+A Signal file with bytes after its frame is refused as
+`SignalFileRefusal::TrailingBytes` (Notion nexus 1.9.0; audit tqqy, DQ-4).
+The writer, valid files and digests are unchanged. Consumers that match the
+refusal enum exhaustively need to account for the new variant.
+
 ## 18.1.2 — the README names the Matrix file alone
 
 - The README named `configuration.signal` as a signal file; Notion nexus 1.8.0
