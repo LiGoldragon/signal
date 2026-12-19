@@ -45,10 +45,3 @@ pub const STANDARD_SIGNAL_SOURCE: &str = include_str!("../ethos/signal.ethos");
 pub const STANDARD_SIGNAL_RUST: &str = include_str!("generated/signal.rs");
 /// The authored Ethos source of the shared Library.
 pub const STANDARD_LIBRARY_SOURCE: &str = include_str!("../ethos/library.ethos");
-
-/// Signal's own digest, which a contract importing from Signal composes into
-/// its own. The root re-exports two generated namespaces, the taxonomy and
-/// the Library, so its digest composes the two `DIGEST`s ethos-zero emits:
-/// the taxonomy's, then the Library's.
-pub const DIGEST: ContractDigest =
-    Handshake::composed(generated::signal::DIGEST, &[generated::library::DIGEST]);

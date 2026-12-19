@@ -88,7 +88,7 @@ fn a_contract_is_identified_by_the_digest_it_carries() {
     );
 }
 
-/// Composed in a constant, as ethos-zero emits a namespace's `DIGEST`; each
+/// Composed in a constant, as a namespace's digest is composed; each
 /// value is the same Python oracle's, over the eight little-endian bytes of
 /// each digest in turn.
 const PING_ALONE: ContractDigest = Handshake::composed(PING_DIGEST, &[]);
@@ -112,23 +112,6 @@ fn a_digest_is_composed_of_its_own_and_its_imports_in_order() {
         PING_IMPORTING_PONG_THEN_PING,
         ContractDigest(5_891_784_567_542_636_772)
     );
-}
-
-#[test]
-fn signals_own_digest_covers_its_library_as_well_as_its_taxonomy() {
-    let taxonomy = signal::generated::signal::DIGEST;
-    let library = signal::generated::library::DIGEST;
-    assert_eq!(signal::DIGEST, Handshake::composed(taxonomy, &[library]));
-    assert_ne!(signal::DIGEST, taxonomy);
-    assert_ne!(signal::DIGEST, library);
-}
-
-/// The value every contract importing `:signal:` composes. It moves only
-/// when Signal's Ethos or the generator's digest rule moves, and such a move
-/// moves every importer's greeting.
-#[test]
-fn signals_own_digest_is_the_released_value() {
-    assert_eq!(signal::DIGEST, ContractDigest(8_227_548_357_521_855_210));
 }
 
 #[test]

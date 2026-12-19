@@ -226,7 +226,154 @@ pub enum Conclusion {
     Faulted(ExchangeFault),
 }
 #[rustfmt::skip]
-pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-5836174904630858635i64),
-    &[],
-);
+impl ::signal::Contracted for ComponentKind {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(5772495288565542475i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ObjectDigest {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-994914289442982042i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for SocketPath {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(2478044440752903699i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for HostName {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(3647986364995900i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for NetworkPort {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-1074036976101405501i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for NetworkEndpoint {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(1391768250651550895i64),
+        &[
+            <HostName as ::signal::Contracted>::CONTRACT_DIGEST,
+            <NetworkPort as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for StandardSocket {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-2968155625118040969i64),
+        &[
+            <NetworkEndpoint as ::signal::Contracted>::CONTRACT_DIGEST,
+            <SocketPath as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for AuthorizedObjectKind {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-8818827386032746338i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for AuthorizedObjectReference {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-4590615316620902487i64),
+        &[
+            <ComponentKind as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ObjectDigest as ::signal::Contracted>::CONTRACT_DIGEST,
+            <AuthorizedObjectKind as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ComponentObjectInterest {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-4934854453965955593i64),
+        &[
+            <ComponentKind as ::signal::Contracted>::CONTRACT_DIGEST,
+            <AuthorizedObjectKind as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for AuthorizedObjectInterest {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(5699069118178685705i64),
+        &[
+            <ComponentKind as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ComponentObjectInterest as ::signal::Contracted>::CONTRACT_DIGEST,
+            <AuthorizedObjectKind as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Differentiator {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(969512887199116675i64),
+        &[
+            <ComponentKind as ::signal::Contracted>::CONTRACT_DIGEST,
+            <AuthorizedObjectKind as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ComponentClassification {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-5551633957464404947i64),
+        &[
+            <Differentiator as ::signal::Contracted>::CONTRACT_DIGEST,
+            <AuthorizedObjectInterest as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ContractDigest {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-4322436460203968284i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Handshake {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-3434921948301499593i64),
+        &[<ContractDigest as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for HandshakeReceipt {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-4313515716090058077i64),
+        &[
+            <ContractDigest as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ContractDigest as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ExchangeFault {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-2965899725464146248i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Conclusion {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-2058707507243595576i64),
+        &[<ExchangeFault as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}

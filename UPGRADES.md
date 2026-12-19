@@ -1,5 +1,20 @@
 # Upgrades
 
+## 18.0.0 — every generated type is Contracted; the DIGESTs are gone
+
+Signal is regenerated at Ethos Zero 52.0.1: every type of signal's own files
+bears `Contracted`; the per-file `DIGEST`s and the crate-root `DIGEST` are
+gone; consumers read a contract's greeting through `Greeting`.
+
+- **Breaking, in Rust:** `signal::DIGEST`, `signal::generated::signal::DIGEST`
+  and `signal::generated::library::DIGEST` are removed.
+- New: each generated type carries `impl ::signal::Contracted`, with
+  `CONTRACT_DIGEST`; a generated Signal root's `Input` carries `impl
+  ::signal::Greeting`.
+
+To upgrade: repin signal 18.0.0 and replace every read of a `DIGEST` with the
+type's `Contracted::CONTRACT_DIGEST`, or a Signal's `Greeting::GREETING`.
+
 ## 17.0.0 — the greeting is the Signal's, apart from Input's digest
 
 Per ethos-digest 0.3.0, every type, `Input` too, bears its own digest, and
