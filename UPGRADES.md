@@ -1,5 +1,17 @@
 # Upgrades
 
+## 18.1.2 — the README names the Matrix file alone
+
+- The README named `configuration.signal` as a signal file; Notion nexus 1.8.0
+  compiles a Nexus's configuration into its Matrix file, `<name>-matrix.signal`,
+  its one signal file, and the README now says so (audit tqqy, L3).
+- 18.1.0 should have been 18.0.1: by vision versioning as written, a change
+  that leaves every Matrix format alone is a revision, and the signal file
+  piece was an addition. The published number stays (audit tqqy, L4).
+- No source, generated file or digest changes. The pins are 18.1.1's.
+
+To upgrade: nothing; a consumer may stay on 18.1.1.
+
 ## 18.1.1 — Lagged leaves
 
 Nothing falls behind under a subscriber's mailbox (Notion nexus 1.7.0: no

@@ -20,8 +20,8 @@ This crate owns six things and nothing else:
 - **The signal file.** A value kept in a file: the digest of its type, then
   the value as a frame. `SignalFile` writes whole to a `.next` sibling and
   renames it into place, and reads a path; a file of another digest is
-  refused as `SignalFileRefusal::Foreign`, with no upgrade. A Nexus's Matrix
-  file and `configuration.signal` are signal files.
+  refused as `SignalFileRefusal::Foreign`, with no upgrade. A Nexus's one
+  signal file, its Matrix, `<name>-matrix.signal`, is one.
 - **The shared taxonomy.** The closed component roster, authorized-object
   classification and interest, and typed reachability, generated from
   `ethos/signal.ethos`.

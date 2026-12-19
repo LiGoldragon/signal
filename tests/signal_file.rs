@@ -51,7 +51,7 @@ fn a_signal_file_begins_with_its_types_digest_in_little_endian() {
 #[test]
 fn a_signal_file_round_trips_through_a_path() {
     let directory = Directory::named("round-trip");
-    let file = directory.file("configuration.signal");
+    let file = directory.file("source-matrix.signal");
     file.write(&endpoint()).expect("write");
     assert_eq!(file.read::<NetworkEndpoint>().expect("read"), endpoint());
 }
