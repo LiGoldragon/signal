@@ -1,10 +1,22 @@
 # Upgrades
 
+## 18.1.6 — clarify recursive digest contributions
+
+The architecture and API docs distinguish a type's own digest from the
+contribution it gives inside a mutually recursive group (ethos-digest
+0.3.1). No behavior, digest value, wire format or Signal file format changes.
+
 ## 18.1.5 — document the greeting's inputs
 
 The architecture and `Handshake::composed` now describe the generated
 per-type composition and the greeting's separate Input and Output digests.
 No code behavior, digest value, wire format or signal file format changes.
+
+## 18.1.4 — pin Ethos Zero 52.0.3
+
+The generation check moves to Ethos Zero 52.0.3 (`81f12a0`). The
+checked-in generation is unchanged; so are digest values, the wire
+format and the Signal file format. No consumer change is needed.
 
 ## 18.1.3 — a Signal file ends at its frame
 

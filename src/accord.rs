@@ -11,8 +11,8 @@
 //! an encoded form fingerprints itself.
 //!
 //! A type's digest and a Signal's greeting are two things, per ethos-digest
-//! 0.3.0. Every type, `Input` too, bears its own digest, the same wherever it
-//! is named, as [`Contracted::CONTRACT_DIGEST`]. The greeting is the Signal's
+//! 0.3.1. Every type, `Input` too, bears its own digest as
+//! [`Contracted::CONTRACT_DIGEST`]. The greeting is the Signal's
 //! alone, borne apart from `Input`'s digest, as [`Greeting::GREETING`]: the
 //! digest of `Input` composed with that of `Output`.
 //!
@@ -24,9 +24,11 @@
 //! a peer choosing its own bytes.
 //!
 //! Each type's digest is composed by [`Handshake::composed`] from the digest
-//! of its own declaration and the digest of each type it names, each already
-//! composed the same way, so the composition is transitive by construction.
-//! ethos-zero emits a [`Contracted`] impl beside every type it generates, and
+//! of its own declaration and the digests of the types it names, as given
+//! inside this type. Outside a recursive group, a named type contributes its
+//! own digest. Within the group, a type already on the current path
+//! contributes its name instead of being entered again.
+//! Ethos Zero emits a [`Contracted`] impl beside every type it generates, and
 //! no digest of a whole namespace or file; a type written by hand bears its
 //! [`Contracted::CONTRACT_DIGEST`] by hand, and one that bears none does not
 //! build where a declaration names it.
@@ -38,9 +40,9 @@
 use crate::generated::signal::{ContractDigest, Handshake, HandshakeReceipt};
 
 /// A type that bears its own digest: the digest of its declaration, composed
-/// with the digest of each type it names. Every type bears one wherever it is
-/// reached, a contract's `Input` as much as any other, and a type written by
-/// hand bears it by hand.
+/// with the digest of each type it names, as given inside this type. A
+/// contract's `Input` bears a digest like any other type, and a type
+/// written by hand bears it by hand.
 ///
 /// The exception noted here, per the no-namespace rule: the capability takes
 /// no receiver, because a type's identity belongs to the type and not to any
@@ -121,9 +123,9 @@ impl Handshake {
 
     /// FNV-1a over the eight little-endian bytes of `own`, then over those
     /// of each digest in `imports`, in order. For a generated type, these
-    /// are its declaration's digest and the digests of the types it names.
-    /// For a Signal's greeting, they are the `Input` type's digest and the
-    /// single `Output` type's digest.
+    /// are its declaration's digest and the digests of the types it names,
+    /// as given inside this type. For a Signal's greeting, they are the
+    /// `Input` type's digest and the single `Output` type's digest.
     pub const fn composed(own: ContractDigest, imports: &[ContractDigest]) -> ContractDigest {
         let mut absorbing = Absorbing::BASIS.absorbed(&own.0.to_le_bytes());
         let mut at = 0;

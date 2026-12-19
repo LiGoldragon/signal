@@ -80,9 +80,11 @@ Every exchange is one connection, dialed by the side that begins it. The
 connection is greeted once, first. Ethos Zero gives each type, including
 `Input` and `Output`, its own `Contracted::CONTRACT_DIGEST`: it passes the
 digest of the canonical declaration and the digests of the types it names,
-in order, to `Handshake::composed`. An imported type gives its own digest,
-not the digest of its namespace. A type already entered on the current
-path contributes its name instead of being entered again.
+as given inside this type and in the order written, to `Handshake::composed`.
+Outside a recursive group, a referenced type gives its own digest, not its
+namespace’s. Inside the group, a referenced type’s contribution depends on
+which types are already on the current path: re-entering one contributes its
+name instead.
 
 The Signal's greeting is separate from the digest of its `Input`. Ethos
 Zero gives `Input` a `Greeting::GREETING` by passing its type digest and
