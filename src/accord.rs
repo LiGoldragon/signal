@@ -35,6 +35,8 @@
 //! negotiation. There is no accepted-range, no minor-version tolerance and no
 //! compatibility path: two peers built from different sources do not talk.
 
+use std::collections::BTreeMap;
+
 use crate::generated::signal::{ContractDigest, Handshake, HandshakeReceipt};
 
 /// A type that bears its own digest: the digest of its declaration, composed
@@ -49,6 +51,54 @@ use crate::generated::signal::{ContractDigest, Handshake, HandshakeReceipt};
 pub trait Contracted {
     /// The type's own digest, which ethos-zero emits in the type's impl.
     const CONTRACT_DIGEST: ContractDigest;
+}
+
+// When a handwritten head needs a built-in's digest, the bare Ethos name
+// stands for the built-in. Applied built-ins compose that name with their
+// argument digests in the order written.
+impl Contracted for String {
+    const CONTRACT_DIGEST: ContractDigest = Handshake::of_source("String").contract_digest;
+}
+
+impl Contracted for i64 {
+    const CONTRACT_DIGEST: ContractDigest = Handshake::of_source("Integer").contract_digest;
+}
+
+#[cfg(feature = "datom")]
+impl Contracted for datom_codec::Decimal {
+    const CONTRACT_DIGEST: ContractDigest = Handshake::of_source("Decimal").contract_digest;
+}
+
+impl Contracted for bool {
+    const CONTRACT_DIGEST: ContractDigest = Handshake::of_source("Boolean").contract_digest;
+}
+
+impl<T: Contracted> Contracted for Vec<T> {
+    const CONTRACT_DIGEST: ContractDigest = Handshake::composed(
+        Handshake::of_source("Vector").contract_digest,
+        &[T::CONTRACT_DIGEST],
+    );
+}
+
+impl<K: Contracted, V: Contracted> Contracted for BTreeMap<K, V> {
+    const CONTRACT_DIGEST: ContractDigest = Handshake::composed(
+        Handshake::of_source("Map").contract_digest,
+        &[K::CONTRACT_DIGEST, V::CONTRACT_DIGEST],
+    );
+}
+
+impl<T: Contracted> Contracted for Option<T> {
+    const CONTRACT_DIGEST: ContractDigest = Handshake::composed(
+        Handshake::of_source("Option").contract_digest,
+        &[T::CONTRACT_DIGEST],
+    );
+}
+
+impl<T: Contracted, E: Contracted> Contracted for Result<T, E> {
+    const CONTRACT_DIGEST: ContractDigest = Handshake::composed(
+        Handshake::of_source("Result").contract_digest,
+        &[T::CONTRACT_DIGEST, E::CONTRACT_DIGEST],
+    );
 }
 
 /// A Signal's greeting, borne apart from the digest of its `Input`: the
