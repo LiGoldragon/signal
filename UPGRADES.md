@@ -1,6 +1,6 @@
 # Upgrades
 
-## 18.0.0 — canonical Datom and type-named variants
+## 19.0.0 — canonical Datom and type-named variants
 
 Datom Codec 0.42.0 refuses guillemets around bare strings; Ethos Zero
 42.1.0 supplies the checked projections.
