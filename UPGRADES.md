@@ -1,12 +1,24 @@
 # Upgrades
 
-## 17.0.2 — canonical Datom and type-named variants
+## 18.0.0 — canonical Datom and type-named variants
 
 Datom Codec 0.42.0 refuses guillemets around bare strings; Ethos Zero
-42.1.0 supplies the checked projections. The socket, object interests,
-and exchange fault variants use their type names in Rust and Datom. Their
-archive layout and order are unchanged. Signal’s digest changes; existing
-contracts continue speaking with the peers from the same release.
+42.1.0 supplies the checked projections.
+
+**Breaking in Rust and Datom:**
+
+| Type | Before | Now |
+|---|---|---|
+| `StandardSocket` | `NetworkSocket` | `NetworkEndpoint` |
+| `StandardSocket` | `UnixSocket` | `SocketPath` |
+| `AuthorizedObjectInterest` | `Component` | `ComponentKind` |
+| `AuthorizedObjectInterest` | `ComponentObject` | `ComponentObjectInterest` |
+| `AuthorizedObjectInterest` | `ObjectKind` | `AuthorizedObjectKind` |
+| `Conclusion` | `Faulted` | `ExchangeFault` |
+
+**Breaking for every contract importing `:signal:`:** `signal::DIGEST`
+moves from `8227548357521855210` to `5437162357140499073`. Repin both peers
+together. Variant order and rkyv archive layout are unchanged.
 
 ## 17.0.0 — the greeting is the Signal's, apart from Input's digest
 
