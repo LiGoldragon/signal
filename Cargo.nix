@@ -207,13 +207,13 @@ rec {
       };
       "datom-codec" = rec {
         crateName = "datom-codec";
-        version = "0.41.0";
+        version = "0.42.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/datom-codec";
-          rev = "f95dddeecaddf1a2ce9314e653c68862cc575e4d";
-          sha256 = "1xky0rb0pp7nllvxskk3a0abm6s2fh5n1j1fxrxa1bqibvnjrw4y";
+          rev = "17a49247e06c377cf49a6079fa5472f131947d89";
+          sha256 = "0rm8kin3283yiz52zksb5kkawsr6rdzpacp836kh6mbaqfwgl6cg";
         };
         libName = "datom_codec";
         dependencies = [
@@ -238,8 +238,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/datom-codec";
-          rev = "f95dddeecaddf1a2ce9314e653c68862cc575e4d";
-          sha256 = "1xky0rb0pp7nllvxskk3a0abm6s2fh5n1j1fxrxa1bqibvnjrw4y";
+          rev = "17a49247e06c377cf49a6079fa5472f131947d89";
+          sha256 = "0rm8kin3283yiz52zksb5kkawsr6rdzpacp836kh6mbaqfwgl6cg";
         };
         procMacro = true;
         libName = "datom_codec_derive";
@@ -1016,7 +1016,7 @@ rec {
       };
       "signal" = rec {
         crateName = "signal";
-        version = "17.0.1";
+        version = "17.0.2";
         edition = "2024";
         links = "signal";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };

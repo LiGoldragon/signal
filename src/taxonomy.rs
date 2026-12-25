@@ -11,13 +11,13 @@ impl InterestMatchable for AuthorizedObjectReference {
     fn matches_interest(&self, interest: &AuthorizedObjectInterest) -> bool {
         match interest {
             AuthorizedObjectInterest::AnyAuthorizedObject => true,
-            AuthorizedObjectInterest::Component(component_kind) => {
+            AuthorizedObjectInterest::ComponentKind(component_kind) => {
                 self.component_kind == *component_kind
             }
-            AuthorizedObjectInterest::ObjectKind(authorized_object_kind) => {
+            AuthorizedObjectInterest::AuthorizedObjectKind(authorized_object_kind) => {
                 self.authorized_object_kind == *authorized_object_kind
             }
-            AuthorizedObjectInterest::ComponentObject(component_object_interest) => {
+            AuthorizedObjectInterest::ComponentObjectInterest(component_object_interest) => {
                 self.component_kind == component_object_interest.component_kind
                     && self.authorized_object_kind
                         == component_object_interest.authorized_object_kind

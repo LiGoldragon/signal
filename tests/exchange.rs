@@ -44,7 +44,7 @@ impl Greeting for Pong {
 }
 
 fn query() -> Query {
-    AuthorizedObjectInterest::ComponentObject(ComponentObjectInterest {
+    AuthorizedObjectInterest::ComponentObjectInterest(ComponentObjectInterest {
         component_kind: ComponentKind::Orchestrate,
         authorized_object_kind: AuthorizedObjectKind::Operation,
     })
@@ -128,7 +128,7 @@ fn signals_own_digest_covers_its_library_as_well_as_its_taxonomy() {
 /// moves every importer's greeting.
 #[test]
 fn signals_own_digest_is_the_released_value() {
-    assert_eq!(signal::DIGEST, ContractDigest(8_227_548_357_521_855_210));
+    assert_eq!(signal::DIGEST, ContractDigest(5_437_162_357_140_499_073));
 }
 
 #[test]
@@ -207,7 +207,7 @@ fn a_subscription_answers_in_order_on_its_own_connection_then_ends() {
 
 #[test]
 fn a_subscriber_the_answering_side_could_not_keep_current_is_told_so() {
-    let sent: Delivery<Response> = Delivery::End(Conclusion::Faulted(ExchangeFault::Lagged));
+    let sent: Delivery<Response> = Delivery::End(Conclusion::ExchangeFault(ExchangeFault::Lagged));
     assert_eq!(across_the_wire(&sent), sent);
 }
 
@@ -219,7 +219,7 @@ fn a_dispatch_after_the_query_ends_the_exchange_naming_what_came() {
         ExchangeFault::QueryRepeated,
         ExchangeFault::UnreadableQuery,
     ] {
-        let sent: Delivery<Response> = Delivery::End(Conclusion::Faulted(fault.clone()));
+        let sent: Delivery<Response> = Delivery::End(Conclusion::ExchangeFault(fault.clone()));
         assert_eq!(across_the_wire(&sent), sent, "{fault:?}");
     }
 }
@@ -228,7 +228,7 @@ fn a_dispatch_after_the_query_ends_the_exchange_naming_what_came() {
 fn a_completed_exchange_and_a_faulted_one_are_distinct_on_the_wire() {
     let completed: Delivery<Response> = Delivery::End(Conclusion::Completed);
     let faulted: Delivery<Response> =
-        Delivery::End(Conclusion::Faulted(ExchangeFault::QueryRepeated));
+        Delivery::End(Conclusion::ExchangeFault(ExchangeFault::QueryRepeated));
     assert_ne!(across_the_wire(&completed), across_the_wire(&faulted));
 }
 

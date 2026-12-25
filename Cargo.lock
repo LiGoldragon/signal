@@ -45,8 +45,8 @@ checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
 name = "datom-codec"
-version = "0.41.0"
-source = "git+https://github.com/LiGoldragon/datom-codec?rev=f95dddeecaddf1a2ce9314e653c68862cc575e4d#f95dddeecaddf1a2ce9314e653c68862cc575e4d"
+version = "0.42.0"
+source = "git+https://github.com/LiGoldragon/datom-codec?rev=17a49247e06c377cf49a6079fa5472f131947d89#17a49247e06c377cf49a6079fa5472f131947d89"
 dependencies = [
  "datom-codec-derive",
  "protos",
@@ -55,7 +55,7 @@ dependencies = [
 [[package]]
 name = "datom-codec-derive"
 version = "0.35.0"
-source = "git+https://github.com/LiGoldragon/datom-codec?rev=f95dddeecaddf1a2ce9314e653c68862cc575e4d#f95dddeecaddf1a2ce9314e653c68862cc575e4d"
+source = "git+https://github.com/LiGoldragon/datom-codec?rev=17a49247e06c377cf49a6079fa5472f131947d89#17a49247e06c377cf49a6079fa5472f131947d89"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -320,7 +320,7 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
 name = "signal"
-version = "17.0.1"
+version = "17.0.2"
 dependencies = [
  "datom-codec",
  "futures",

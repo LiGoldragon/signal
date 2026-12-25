@@ -1,5 +1,13 @@
 # Upgrades
 
+## 17.0.2 — canonical Datom and type-named variants
+
+Datom Codec 0.42.0 refuses guillemets around bare strings; Ethos Zero
+42.1.0 supplies the checked projections. The socket, object interests,
+and exchange fault variants use their type names in Rust and Datom. Their
+archive layout and order are unchanged. Signal’s digest changes; existing
+contracts continue speaking with the peers from the same release.
+
 ## 17.0.0 — the greeting is the Signal's, apart from Input's digest
 
 Per ethos-digest 0.3.0, every type, `Input` too, bears its own digest, and

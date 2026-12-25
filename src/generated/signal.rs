@@ -107,8 +107,8 @@ pub struct NetworkEndpoint {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum StandardSocket {
-    NetworkSocket(NetworkEndpoint),
-    UnixSocket(SocketPath),
+    NetworkEndpoint(NetworkEndpoint),
+    SocketPath(SocketPath),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -151,10 +151,10 @@ pub struct ComponentObjectInterest {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum AuthorizedObjectInterest {
-    Component(ComponentKind),
-    ComponentObject(ComponentObjectInterest),
+    ComponentKind(ComponentKind),
+    ComponentObjectInterest(ComponentObjectInterest),
     AnyAuthorizedObject,
-    ObjectKind(AuthorizedObjectKind),
+    AuthorizedObjectKind(AuthorizedObjectKind),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -223,10 +223,10 @@ pub enum ExchangeFault {
 )]
 pub enum Conclusion {
     Completed,
-    Faulted(ExchangeFault),
+    ExchangeFault(ExchangeFault),
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-5836174904630858635i64),
+    ::signal::ContractDigest(7933655188268874030i64),
     &[],
 );

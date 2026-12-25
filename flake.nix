@@ -5,7 +5,7 @@
     base.url = "github:LiGoldragon/build-base";
     # The generator whose output each checked-in projection must equal.
     ethos-zero = {
-      url = "github:LiGoldragon/ethos-zero/ab7a180db70193a0e6cd0a6e4467b49aab977e74";
+      url = "github:LiGoldragon/ethos-zero/508a6e151626ece06a7b85a77354df755432e0ba";
       inputs.base.follows = "base";
     };
   };
