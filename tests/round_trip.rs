@@ -13,7 +13,9 @@ fn authorized_object_interest_preserves_matching_semantics() {
     };
     assert!(reference.matches_interest(&AuthorizedObjectInterest::AnyAuthorizedObject));
     assert!(
-        reference.matches_interest(&AuthorizedObjectInterest::ComponentKind(ComponentKind::Criome))
+        reference.matches_interest(&AuthorizedObjectInterest::ComponentKind(
+            ComponentKind::Criome
+        ))
     );
     assert!(
         reference.matches_interest(&AuthorizedObjectInterest::AuthorizedObjectKind(
@@ -28,7 +30,11 @@ fn authorized_object_interest_preserves_matching_semantics() {
             }
         ))
     );
-    assert!(!reference.matches_interest(&AuthorizedObjectInterest::ComponentKind(ComponentKind::Mind)));
+    assert!(
+        !reference.matches_interest(&AuthorizedObjectInterest::ComponentKind(
+            ComponentKind::Mind
+        ))
+    );
 }
 
 #[test]
