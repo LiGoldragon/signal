@@ -1,5 +1,11 @@
 # Upgrades
 
+## 19.0.1 — shared library repin
+
+Use Protos 0.38.0 and Datom Codec 0.43.0 with this Signal; the checked
+projections use Ethos Zero 53.0.0. Signal's archive, wire framing,
+greeting and namespace digest are unchanged.
+
 ## 19.0.0 — canonical Datom and type-named variants
 
 Datom Codec 0.42.0 refuses guillemets around bare strings; Ethos Zero
