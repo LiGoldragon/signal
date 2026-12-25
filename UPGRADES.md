@@ -1,8 +1,9 @@
 # Upgrades
 
-## 19.0.1 — shared library repin
+## 20.0.0 — shared library repin
 
-Use Protos 0.38.0 and Datom Codec 0.43.0 with this Signal; the checked
+Breaking in Rust under `datom` alone: repin Signal, Datom Codec 0.43.0
+(`af2c617`) and Protos 0.38.0 (`ad0264b`) in one step. The checked
 projections use Ethos Zero 53.0.0. Signal's archive, wire framing,
 greeting and namespace digest are unchanged.
 
