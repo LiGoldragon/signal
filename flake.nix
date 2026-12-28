@@ -4,8 +4,8 @@
   inputs = {
     base.url = "github:LiGoldragon/build-base";
     # The generator whose output each checked-in projection must equal.
-    ethos-zero = {
-      url = "github:LiGoldragon/ethos-zero/892d067224f7cc98e5708dd3ff5e94ce96c8ac3f";
+    logos-zero = {
+      url = "github:LiGoldragon/logos-zero/750804a0b434367d558c5fd5ab0a198effc6ccd2";
       inputs.base.follows = "base";
     };
   };
@@ -14,7 +14,7 @@
   # committed, so evaluation imports no derivation:
   #   nix shell github:LiGoldragon/build-base#toolchain github:LiGoldragon/build-base#crate2nix -c crate2nix generate
   outputs =
-    { self, base, ethos-zero }:
+    { self, base, logos-zero }:
     base.lib.workspaceOutputs {
       cargoNix = ./Cargo.nix;
 
@@ -88,7 +88,7 @@
               ++ lib.optional (lib.length found == 1 && !pinnedAt name (lib.head found)) "${where} ${name} is not at the pinned revision"
             ) names;
           retired = [
-            "core-ethos"
+            "core-logos"
             "name-table"
             "nota"
             (builtins.concatStringsSep "-" [ "nota" "codec" ])
@@ -103,7 +103,7 @@
           failures =
             absent "the default runtime tree" retired (runtime [ ])
             ++ absent "the build tree" [
-              "ethos-zero"
+              "logos-zero"
               "datom-codec"
               "protos"
               (builtins.concatStringsSep "-" [ "schema" "language" ])
@@ -113,9 +113,9 @@
             ++ absent "the datom runtime tree" [ "dotos" "nota" ] (runtime [ "datom" ]);
           grep = "${pkgs.gnugrep}/bin/grep";
           manifest = builtins.fromTOML (builtins.readFile ./Cargo.toml);
-          generator = ethos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default;
+          generator = logos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default;
           # A checked-in projection is exactly what the pinned generator
-          # emits from its Ethos source.
+          # emits from its Logos source.
           projection =
             { name, declaration, committed }:
             pkgs.runCommand "signal-${name}-generated" {
@@ -131,12 +131,12 @@
           test-default-features = check "signal" [ "default" ];
           signal-generated = projection {
             name = "signal";
-            declaration = ./ethos/signal.ethos;
+            declaration = ./logos/signal.logos;
             committed = ./src/generated/signal.rs;
           };
           library-generated = projection {
             name = "library";
-            declaration = ./ethos/library.ethos;
+            declaration = ./logos/library.logos;
             committed = ./src/generated/library.rs;
           };
           # Every intra-doc link resolves, with and without datom.
@@ -159,8 +159,8 @@
             touch $out
           '';
           strict-signal-is-sole-authority = pkgs.runCommand "signal-strict-signal" { } ''
-            test -f ${./ethos/signal.ethos}
-            ${grep} -F 'Signal' ${./ethos/signal.ethos} > /dev/null
+            test -f ${./logos/signal.logos}
+            ${grep} -F 'Signal' ${./logos/signal.logos} > /dev/null
             ! ${grep} -R -E 'schema-rust|dotos' ${./Cargo.toml} ${./build.rs}
             touch $out
           '';

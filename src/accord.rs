@@ -26,7 +26,7 @@
 //! Each type's digest is composed by [`Handshake::composed`] from the digest
 //! of its own declaration and the digest of each type it names, each already
 //! composed the same way, so the composition is transitive by construction.
-//! ethos-zero emits a [`Contracted`] impl beside every type it generates, and
+//! logos-zero emits a [`Contracted`] impl beside every type it generates, and
 //! no digest of a whole namespace or file; a type written by hand bears its
 //! [`Contracted::CONTRACT_DIGEST`] by hand, and one that bears none does not
 //! build where a declaration names it.
@@ -47,15 +47,15 @@ use crate::generated::signal::{ContractDigest, Handshake, HandshakeReceipt};
 /// one value of it. The implementor is nonetheless data-bearing, so this is a
 /// trait on a real noun and not a namespace.
 pub trait Contracted {
-    /// The type's own digest, which ethos-zero emits in the type's impl.
+    /// The type's own digest, which logos-zero emits in the type's impl.
     const CONTRACT_DIGEST: ContractDigest;
 }
 
 /// A Signal's greeting, borne apart from the digest of its `Input`: the
 /// digest of `Input` composed with the digest of `Output`, so a change in
-/// either moves it. ethos-zero emits the impl on `Input`, with
+/// either moves it. logos-zero emits the impl on `Input`, with
 /// `GREETING = Handshake::composed(Input's CONTRACT_DIGEST, &[Output's
-/// CONTRACT_DIGEST])`; a crate that is not Ethos-made writes it by hand.
+/// CONTRACT_DIGEST])`; a crate that is not Logos-made writes it by hand.
 ///
 /// It is neither a supertrait of [`Contracted`] nor the reverse: a type that
 /// names `Input` takes in `Input`'s digest, never the greeting.

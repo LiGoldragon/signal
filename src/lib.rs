@@ -4,7 +4,7 @@
 //! typed, portable, validated on receive, length-prefixed on the socket.
 //! This crate owns the four pieces every component shares — the portable
 //! [`Signal`] frame and its kinds, the wire framing that carries it, and
-//! the cross-component taxonomy generated from `ethos/signal.ethos`, plus the
+//! the cross-component taxonomy generated from `logos/signal.logos`, plus the
 //! exchange layer that carries one exchange on each connection.
 //!
 //! Above the archive sits the exchange layer: every exchange is one
@@ -39,16 +39,16 @@ pub use portable::*;
 pub use stream::*;
 pub use taxonomy::*;
 
-/// The authored Ethos source of the shared taxonomy.
-pub const STANDARD_SIGNAL_SOURCE: &str = include_str!("../ethos/signal.ethos");
+/// The authored Logos source of the shared taxonomy.
+pub const STANDARD_SIGNAL_SOURCE: &str = include_str!("../logos/signal.logos");
 /// The Rust projection generated from [`STANDARD_SIGNAL_SOURCE`].
 pub const STANDARD_SIGNAL_RUST: &str = include_str!("generated/signal.rs");
-/// The authored Ethos source of the shared Library.
-pub const STANDARD_LIBRARY_SOURCE: &str = include_str!("../ethos/library.ethos");
+/// The authored Logos source of the shared Library.
+pub const STANDARD_LIBRARY_SOURCE: &str = include_str!("../logos/library.logos");
 
 /// Signal's own digest, which a contract importing from Signal composes into
 /// its own. The root re-exports two generated namespaces, the taxonomy and
-/// the Library, so its digest composes the two `DIGEST`s ethos-zero emits:
+/// the Library, so its digest composes the two `DIGEST`s logos-zero emits:
 /// the taxonomy's, then the Library's.
 pub const DIGEST: ContractDigest =
     Handshake::composed(generated::signal::DIGEST, &[generated::library::DIGEST]);

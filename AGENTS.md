@@ -7,10 +7,10 @@ This repository owns the portable rkyv Signal frame, the wire framing that
 carries it, and genuine cross-component vocabulary. It owns no operation
 roots, no Nexus actors, no storage, and no runtime policy.
 
-`ethos/signal.ethos` is the schema authority for the taxonomy, and
-`ethos/library.ethos` for the traits (`Following`). The Nix gate's
+`logos/signal.logos` is the schema authority for the taxonomy, and
+`logos/library.logos` for the traits (`Following`). The Nix gate's
 `signal-generated` and `library-generated` checks generate from each with
-the flake's pinned `ethos-zero` and compare the result with the checked-in
+the flake's pinned `logos-zero` and compare the result with the checked-in
 `src/generated/signal.rs` and `src/generated/library.rs`; regenerate by
 writing that generator's output to that file. Rust names in the generated projection must remain encoded;
 readable aliases create a competing authority and are forbidden.

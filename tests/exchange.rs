@@ -88,7 +88,7 @@ fn a_contract_is_identified_by_the_digest_it_carries() {
     );
 }
 
-/// Composed in a constant, as ethos-zero emits a namespace's `DIGEST`; each
+/// Composed in a constant, as logos-zero emits a namespace's `DIGEST`; each
 /// value is the same Python oracle's, over the eight little-endian bytes of
 /// each digest in turn.
 const PING_ALONE: ContractDigest = Handshake::composed(PING_DIGEST, &[]);
@@ -124,7 +124,7 @@ fn signals_own_digest_covers_its_library_as_well_as_its_taxonomy() {
 }
 
 /// The value every contract importing `:signal:` composes. It moves only
-/// when Signal's Ethos or the generator's digest rule moves, and such a move
+/// when Signal's Logos or the generator's digest rule moves, and such a move
 /// moves every importer's greeting.
 #[test]
 fn signals_own_digest_is_the_released_value() {

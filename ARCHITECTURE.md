@@ -8,7 +8,7 @@ carries it on a socket, and the vocabulary in which components recognize
 one another.
 
 The source is meant to be read and thought through, not hidden behind a
-compiler. The Ethos spelling of the taxonomy is the human, agent,
+compiler. The Logos spelling of the taxonomy is the human, agent,
 harness, and GUI surface; the Rust projection carries only encoded
 identities.
 
@@ -39,7 +39,7 @@ Big-endian is kept, following `triad-runtime`, the legacy signal
 architecture document, and network byte order. `triad-runtime` keeps its
 own streaming path.
 
-## The taxonomy — `ethos/signal.ethos`, `src/generated/`, `src/taxonomy.rs`
+## The taxonomy — `logos/signal.logos`, `src/generated/`, `src/taxonomy.rs`
 
 - `ComponentKind`: one closed roster partitioned into Core, Messaging,
   Interaction, Platform, and Aggregate zones with room for local growth.
@@ -52,7 +52,7 @@ own streaming path.
 Only genuine cross-component standards belong here. There are no
 operation roots, Nexus actors, runtime policy, or storage.
 
-## The exchange layer — `ethos/signal.ethos`, `src/exchange.rs`, `src/accord.rs`
+## The exchange layer — `logos/signal.logos`, `src/exchange.rs`, `src/accord.rs`
 
 Above the archive, the layer that carries one exchange: a query, and its
 answers and end.
@@ -62,7 +62,7 @@ connection is greeted once, first. The greeting carries the digest of the
 wire the contract carries: its own declaration's digest composed, by
 `Handshake::composed`, with the digest of every namespace it imports,
 each of those composed the same way, all in a `const fn` so a contract's
-identity is fixed when it is compiled. ethos-zero emits a `DIGEST`
+identity is fixed when it is compiled. logos-zero emits a `DIGEST`
 beside each namespace it generates; Signal's own, at its root, composes
 its taxonomy with its Library. Two peers agree exactly when everything
 their contracts reach agrees; a mismatch is a typed refusal and never a
@@ -107,21 +107,21 @@ exchange's `Delivery::End` with its `Conclusion`, so the frame has no end
 of its own.
 `Frame` bears the derives of every generated Output; `Stream` is never a wire
 value. The two are generic and so written once in Rust, as `Vector` is; every
-other type here is declared in `ethos/signal.ethos`.
+other type here is declared in `logos/signal.logos`.
 
 A subscription's state bears `Following`: `after` folds one change into the
 state and yields the state after it. The answering side folds each change it
 publishes, and the subscriber each `Changed` it receives, by the same fold, so
 the trait is part of what a subscription says. It is declared in
-`ethos/library.ethos`, a Library root, because a Signal root holds no traits
+`logos/library.logos`, a Library root, because a Signal root holds no traits
 section, and generated into `src/generated/library.rs`. It lives apart from
-`ethos/signal.ethos`; Signal's `DIGEST` covers both files.
+`logos/signal.logos`; Signal's `DIGEST` covers both files.
 
 ## Authority and projection
 
-`ethos/signal.ethos` is the canonical schema source, and `ethos/library.ethos`
+`logos/signal.logos` is the canonical schema source, and `logos/library.logos`
 the source of the traits. The Nix gate generates from each with the pinned
-`ethos-zero` and compares the result byte for byte with the checked-in
+`logos-zero` and compares the result byte for byte with the checked-in
 `src/generated/signal.rs` and `src/generated/library.rs`, so neither
 projection can drift from its source. The check is in Nix, not in `build.rs`:
 `links = "signal"` admits one Signal in a Cargo graph, and a generator that

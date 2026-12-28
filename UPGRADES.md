@@ -1,5 +1,12 @@
 # Upgrades
 
+## 20.0.1 — the language Ethos is named Logos
+
+The checked projections use Logos Zero 55.0.0 (`750804a`), and
+`ethos/*.ethos` is now `logos/*.logos`. No public Rust name, generated
+Rust, archive, wire framing, greeting, or namespace digest changes.
+Nothing to do but repin.
+
 ## 20.0.0 — shared library repin
 
 Breaking in Rust under `datom` alone: repin Signal, Datom Codec 0.43.0

@@ -2,7 +2,7 @@
 //! stream that yields them.
 //!
 //! A subscription is one exchange, on a connection of its own. A Signal whose
-//! output answers with a stream (`Stream<State Change>` in its Ethos)
+//! output answers with a stream (`Stream<State Change>` in its Logos)
 //! generates an `Output` variant holding one [`Frame`] and a capability
 //! yielding a [`Stream`]. The answering side reads the stream and sends each
 //! frame as one `Delivery::Answer` on the subscription's connection; when the
@@ -28,8 +28,8 @@
 //!
 //! [`Frame`] and [`Stream`] are generic over the subscription's state and
 //! change, so they are written here once, as `Vector` is in Rust; every
-//! other type of the layer is declared in `ethos/signal.ethos`, and
-//! `Following` in `ethos/library.ethos`. A `Frame` is
+//! other type of the layer is declared in `logos/signal.logos`, and
+//! `Following` in `logos/library.logos`. A `Frame` is
 //! a wire value and bears what every generated Output bears. A `Stream` is
 //! never a wire value: it lives in the answering process.
 
