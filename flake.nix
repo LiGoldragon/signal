@@ -88,7 +88,7 @@
               ++ lib.optional (lib.length found == 1 && !pinnedAt name (lib.head found)) "${where} ${name} is not at the pinned revision"
             ) names;
           retired = [
-            "core-logos"
+            "core-ethos"
             "name-table"
             "nota"
             (builtins.concatStringsSep "-" [ "nota" "codec" ])

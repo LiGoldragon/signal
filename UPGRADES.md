@@ -1,5 +1,11 @@
 # Upgrades
 
+## 20.0.2 — the retired list names core-ethos
+
+The flake's dependency check refuses the crate `core-ethos` in the default
+runtime tree. No public Rust name, generated Rust, archive, wire framing,
+greeting, or namespace digest changes. Nothing to do but repin.
+
 ## 20.0.1 — the language Ethos is named Logos
 
 The checked projections use Logos Zero 55.0.0 (`750804a`), and
