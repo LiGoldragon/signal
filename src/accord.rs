@@ -10,8 +10,8 @@
 //! This follows the estate's standing rule that identity is trait-borne and
 //! an encoded form fingerprints itself.
 //!
-//! A type's digest and a Signal's greeting are two things, per ethos-digest
-//! 0.3.0. Every type, `Input` too, bears its own digest, the same wherever it
+//! A type's digest and a Signal's greeting are two things, per logos-digest
+//! 0.1.1. Every type, `Input` too, bears its own digest, the same wherever it
 //! is named, as [`Contracted::CONTRACT_DIGEST`]. The greeting is the Signal's
 //! alone, borne apart from `Input`'s digest, as [`Greeting::GREETING`]: the
 //! digest of `Input` composed with that of `Output`.

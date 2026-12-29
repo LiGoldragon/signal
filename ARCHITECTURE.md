@@ -69,7 +69,7 @@ their contracts reach agrees; a mismatch is a typed refusal and never a
 negotiation.
 
 The greeting is the Signal's alone, borne apart from the digest of its
-`Input` (ethos-digest 0.3.0). Every type, `Input` too, bears its own digest
+`Input` (logos-digest 0.1.1). Every type, `Input` too, bears its own digest
 as `Contracted::CONTRACT_DIGEST`. A Signal bears its greeting as
 `Greeting::GREETING`, the digest of its `Input` composed with that of its
 `Output`; `Greeting::greeting()` and `Greeting::receipt()` open and answer a
